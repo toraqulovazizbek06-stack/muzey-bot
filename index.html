@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muzeycha Mini App</title>
+  <!-- Telegram WebApp SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <!-- Three.js (3D Grafika) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- QR Code Generator -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    body { background: #f4f4f7; color: #333; overflow: hidden; height: 100vh; }
+    
+    /* 3D Canvas */
+    #canvas-container { width: 100vw; height: 100vh; position: absolute; top: 0; left: 0; z-index: 1; }
+
+    /* Top Navigation UI */
+    .top-bar {
+      position: absolute; top: 12px; left: 12px; right: 12px; z-index: 10;
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(10px);
+      padding: 8px 14px; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .top-bar .title { font-weight: bold; font-size: 15px; color: #222; }
+    .btn-action {
+      background: #e63946; color: white; border: none; padding: 8px 16px;
+      border-radius: 16px; font-weight: 600; font-size: 13px; cursor: pointer;
+    }
+
+    /* Modal / Tahrirlash Paneli */
+    .modal {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 20;
+      background: white; border-radius: 24px 24px 0 0; padding: 20px;
+      max-height: 80vh; overflow-y: auto; box-shadow: 0 -5px 25px rgba(0,0,0,0.15);
+      transform: translateY(100%); transition: transform 0.3s ease-out;
+    }
+    .modal.active { transform: translateY(0); }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+    .modal-header h3 { font-size: 18px; }
+    .close-btn { background: #eee; border: none; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; font-weight: bold; }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 8px; margin-bottom: 15px; overflow-x: auto; padding-bottom: 5px; }
+    .tab-btn {
+      background: #f0f0f3; border: none; padding: 8px 14px; border-radius: 12px;
+      font-size: 13px; font-weight: 600; color: #666; cursor: pointer; white-space: nowrap;
+    }
+    .tab-btn.active { background: #222; color: white; }
+
+    /* Tab Content Grids */
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 15px; }
+    .grid-item {
+      background: #f8f9fa; border: 2px solid #eee; border-radius: 14px;
+      padding: 12px; text-align: center; cursor: pointer; font-size: 12px; font-weight: 600;
+    }
+    .grid-item.active { border-color: #e63946; background: #fff0f1; }
+    .grid-item span { display: block; font-size: 24px; margin-bottom: 4px; }
+
+    .input-field { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 12px; margin-bottom: 15px; font-size: 14px; }
+    .btn-primary { width: 100%; background: #222; color: white; border: none; padding: 14px; border-radius: 14px; font-size: 15px; font-weight: bold; cursor: pointer; }
+
+    /* QR Code & Payme UI */
+    #qr-section { text-align: center; display: none; }
+    #qrcode { display: flex; justify-content: center; margin: 15px 0; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <button class="btn-action" style="background:#eee; color:#333;" onclick="toggleModal('edit-modal')">✏️ Tahrirlash</button>
+    <div class="title" id="museum-title-display">Bizning Muzeyimiz</div>
+    <button class="btn-action" onclick="toggleModal('share-modal')">🚀 Ulashish</button>
+  </div>
+
+  <!-- 3D Canvas -->
+  <div id="canvas-container"></div>
+
+  <!-- TAHRIRLASH MODAL OYNASI -->
+  <div class="modal" id="edit-modal">
+    <div class="modal-header">
+      <h3>Tahrirlash</h3>
+      <button class="close-btn" onclick="toggleModal('edit-modal')">✕</button>
+    </div>
+
+    <!-- Kategoriyalar / Tablar -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('tab-nom')">Nom</button>
+      <button class="tab-btn" onclick="switchTab('tab-rasmlar')">Rasmlar</button>
+      <button class="tab-btn" onclick="switchTab('tab-qahramon')">Qahramon</button>
+      <button class="tab-btn" onclick="switchTab('tab-uslub')">Uslub</button>
+      <button class="tab-btn" onclick="switchTab('tab-shablon')">Muzey Shablonlari</button>
+    </div>
+
+    <!-- Tab 1: Nom -->
+    <div id="tab-nom" class="tab-content">
+      <input type="text" id="museum-name-input" class="input-field" value="Bizning Muzeyimiz" placeholder="Muzey nomini kiriting...">
+    </div>
+
+    <!-- Tab 2: Rasmlar -->
+    <div id="tab-rasmlar" class="tab-content" style="display:none;">
+      <p style="font-size:12px; color:#666; margin-bottom:10px;">Muzey ramkalariga osish uchun rasmlar tanlang:</p>
+      <input type="file" id="image-uploader" multiple accept="image/*" class="input-field">
+    </div>
+
+    <!-- Tab 3: Qahramon (Multfilm & Hayvonlar bilan boyitilgan) -->
+    <div id="tab-qahramon" class="tab-content" style="display:none;">
+      <div class="grid">
+        <div class="grid-item active" onclick="selectHero('🧑🏼', this)"><span>🧑🏼</span>Odamcha</div>
+        <div class="grid-item" onclick="selectHero('🐧', this)"><span>🐧</span>Pingvin</div>
+        <div class="grid-item" onclick="selectHero('🐰', this)"><span>🐰</span>Quyoncha</div>
+        <div class="grid-item" onclick="selectHero('🐻', this)"><span>🐻</span>Ayiqcha</div>
+        <div class="grid-item" onclick="selectHero('🦁', this)"><span>🦁</span>Simba</div>
+        <div class="grid-item" onclick="selectHero('🐼', this)"><span>🐼</span>Panda</div>
+        <div class="grid-item" onclick="selectHero('🤖', this)"><span>🤖</span>Robot</div>
+        <div class="grid-item" onclick="selectHero('🦊', this)"><span>🦊</span>Tulkicha</div>
+      </div>
+    </div>
+
+    <!-- Tab 4: Uslub -->
+    <div id="tab-uslub" class="tab-content" style="display:none;">
+      <div class="grid">
+        <div class="grid-item active" onclick="selectStyle('light', this)"><span>☀️</span>Yorug'</div>
+        <div class="grid-item" onclick="selectStyle('dark', this)"><span>🌙</span>Qorong'i</div>
+        <div class="grid-item" onclick="selectStyle('neon', this)"><span>🪩</span>Neon</div>
+        <div class="grid-item" onclick="selectStyle('pastel', this)"><span>🎨</span>Pastel</div>
+      </div>
+    </div>
+
+    <!-- Tab 5: Muzey Shablonlari (Tabiat, Romantik, Mashhur joylar) -->
+    <div id="tab-shablon" class="tab-content" style="display:none;">
+      <div class="grid">
+        <div class="grid-item active" onclick="selectTemplate('room', this)"><span>🏛️</span>Klassik Xona</div>
+        <div class="grid-item" onclick="selectTemplate('nature', this)"><span>🌲</span>Tabiat</div>
+        <div class="grid-item" onclick="selectTemplate('romantic', this)"><span>💖</span>Romantik Maskon</div>
+        <div class="grid-item" onclick="selectTemplate('famous', this)"><span>🌆</span>Mashhur Joylar</div>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="saveSettings()">Tayyor</button>
+  </div>
+
+  <!-- ULASHISH VA PAYME MODAL OYNASI -->
+  <div class="modal" id="share-modal">
+    <div class="modal-header">
+      <h3>Muzeyni yaqiningizga yuboring</h3>
+      <button class="close-btn" onclick="toggleModal('share-modal')">✕</button>
+    </div>
+
+    <div id="payme-section">
+      <p style="font-size:13px; color:#555; margin-bottom:15px;">To'lovdan so'ng muzey uchun maxsus havola va yurakchali QR-kod yaratiladi.</p>
+      <div style="background:#f0f8ff; border:1px solid #cce5ff; padding:12px; border-radius:12px; margin-bottom:15px; display:flex; justify-content:space-between; align-items:center;">
+        <span>Bir martalik to'lov:</span>
+        <strong style="font-size:16px; color:#007bff;">17 000 so'm</strong>
+      </div>
+      <button class="btn-primary" style="background:#00c3a5;" onclick="processPaymePayment()">Payme orqali to'lash</button>
+    </div>
+
+    <!-- QR Kod Yaratish Bo'limi -->
+    <div id="qr-section">
+      <p style="font-size:13px; color:#28a745; font-weight:bold;">✅ To'lov muvaffaqiyatli qabul qilindi!</p>
+      <div id="qrcode"></div>
+      <p style="font-size:12px; color:#666;">Ushbu QR-kod va havolani yaqiningizga yuboring!</p>
+    </div>
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+
+    // 3D Scene Sozlamalari (Three.js)
+    let scene, camera, renderer, roomMesh, heroSprite;
+    
+    function init3D() {
+      const container = document.getElementById('canvas-container');
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0xf4f4f7);
+
+      camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+      camera.position.set(0, 1.6, 3);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      container.appendChild(renderer.domElement);
+
+      // Yoritgichlar
+      const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+      scene.add(ambientLight);
+
+      // Xona (Box Geometry)
+      const geometry = new THREE.BoxGeometry(6, 4, 8);
+      const material = new THREE.MeshBasicMaterial({ color: 0xe0e0e0, side: THREE.BackSide });
+      roomMesh = new THREE.Mesh(geometry, material);
+      scene.add(roomMesh);
+
+      animate();
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      renderer.render(scene, camera);
+    }
+
+    init3D();
+
+    // UI Funksiyalari
+    function toggleModal(id) {
+      document.getElementById(id).classList.toggle('active');
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(content => content.style.display = 'none');
+      event.target.classList.add('active');
+      document.getElementById(tabId).style.display = 'block';
+    }
+
+    function selectHero(heroEmoji, el) {
+      document.querySelectorAll('#tab-qahramon .grid-item').forEach(i => i.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function selectStyle(styleType, el) {
+      document.querySelectorAll('#tab-uslub .grid-item').forEach(i => i.classList.remove('active'));
+      el.classList.add('active');
+
+      if(styleType === 'dark') scene.background = new THREE.Color(0x121212);
+      else if(styleType === 'neon') scene.background = new THREE.Color(0x2b003b);
+      else scene.background = new THREE.Color(0xf4f4f7);
+    }
+
+    function selectTemplate(templateType, el) {
+      document.querySelectorAll('#tab-shablon .grid-item').forEach(i => i.classList.remove('active'));
+      el.classList.add('active');
+
+      if(templateType === 'nature') roomMesh.material.color.setHex(0xd4edda);
+      else if(templateType === 'romantic') roomMesh.material.color.setHex(0xf8d7da);
+      else if(templateType === 'famous') roomMesh.material.color.setHex(0xfff3cd);
+      else roomMesh.material.color.setHex(0xe0e0e0);
+    }
+
+    function saveSettings() {
+      const name = document.getElementById('museum-name-input').value;
+      document.getElementById('museum-title-display').innerText = name;
+      toggleModal('edit-modal');
+    }
+
+    // Payme Integratsiyasi va QR Kod Yasash
+    function processPaymePayment() {
+      // Simulyatsiya: To'lov muvaffaqiyatli o'tgach
+      document.getElementById('payme-section').style.display = 'none';
+      document.getElementById('qr-section').style.display = 'block';
+
+      document.getElementById('qrcode').innerHTML = "";
+      new QRCode(document.getElementById("qrcode"), {
+        text: "https://t.me/MuzeychaBot?start=museum_12345",
+        width: 150,
+        height: 150
+      });
+    }
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>
