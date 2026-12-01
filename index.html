@@ -8,11 +8,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     :root {
       --bg-cream: #f8f5f0;
-      --card-white: #ffffff;
       --text-dark: #191817;
       --text-muted: #6e6a64;
       --rose: #dc3558;
@@ -24,7 +25,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
     body { background: var(--bg-cream); color: var(--text-dark); min-height: 100vh; overflow-x: hidden; }
 
-    /* ================= 1. KIRISH OYNASI ("Muzeycha endi saytda") ================= */
+    /* 1. KIRISH OYNASI */
     #intro-screen {
       min-height: 100vh; display: flex; align-items: center; justify-content: center;
       padding: 16px; background: #efece6;
@@ -38,17 +39,13 @@
       width: 210px; height: 155px; margin: 0 auto 18px; border-radius: 20px;
       background: radial-gradient(circle at 50% 35%, #fff5e6 0%, #f7d9b9 65%, #e8b88a 100%);
       border: 1px solid #f0dcc4; display: flex; flex-direction: column; align-items: center;
-      justify-content: center; position: relative; overflow: hidden;
-      box-shadow: 0 8px 20px rgba(217, 155, 95, 0.22);
+      justify-content: center; box-shadow: 0 8px 20px rgba(217, 155, 95, 0.22);
     }
-    .intro-illustration .arch {
-      font-size: 56px; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.12));
-    }
+    .intro-illustration .arch { font-size: 56px; }
     .intro-illustration .badge-mini {
       background: rgba(255,255,255,0.92); padding: 3px 10px; border-radius: 999px;
       font-size: 11px; font-weight: 700; color: #8c4a19; margin-top: 6px;
     }
-
     .step-list { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; text-align: left; }
     .step-row {
       display: flex; align-items: center; gap: 12px; background: #faf9f7;
@@ -69,16 +66,13 @@
     .stars { color: #f59e0b; font-size: 13px; letter-spacing: 1px; margin-bottom: 4px; }
     .feedback-text { font-size: 13px; color: #222; font-weight: 500; }
     .feedback-author { font-size: 12px; color: #7b7771; margin-top: 4px; }
-
     .btn-main-rose {
       width: 100%; background: var(--rose); color: #fff; border: none; border-radius: 14px;
       padding: 14px 18px; font-size: 15px; font-weight: 700; cursor: pointer;
-      transition: background 0.2s, transform 0.1s;
     }
     .btn-main-rose:hover { background: var(--rose-hover); }
-    .btn-main-rose:active { transform: scale(0.99); }
 
-    /* ================= 2. BOSH SAHIFA ("muzeycha.uz") ================= */
+    /* 2. BOSH SAHIFA */
     #landing-screen { display: none; min-height: 100vh; padding-bottom: 48px; }
     .navbar {
       max-width: 1140px; margin: 0 auto; padding: 18px 24px;
@@ -90,13 +84,11 @@
       background: #ffffff; border: 1px solid var(--border-soft); border-radius: 12px;
       padding: 8px 14px; font-size: 13px; font-weight: 600; color: #191817; cursor: pointer;
     }
-
     .landing-container {
       max-width: 1140px; margin: 18px auto 0; padding: 10px 24px;
       display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 36px; align-items: center;
     }
     @media (max-width: 860px) { .landing-container { grid-template-columns: 1fr; gap: 24px; } }
-
     .love-badge {
       display: inline-flex; align-items: center; gap: 6px; background: var(--rose-soft);
       color: var(--rose); font-size: 12px; font-weight: 700; padding: 5px 12px;
@@ -108,7 +100,6 @@
     }
     .serif-title em { font-family: 'Playfair Display', Georgia, serif; color: var(--rose); font-style: italic; }
     @media (max-width: 520px) { .serif-title { font-size: 36px; } }
-
     .hero-paragraph { font-size: 15px; line-height: 1.6; color: var(--text-muted); margin-bottom: 24px; max-width: 500px; }
     .hero-steps { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
     .hero-step-item { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: #222; }
@@ -116,31 +107,22 @@
       width: 22px; height: 22px; border-radius: 50%; background: #191817; color: #fff;
       font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
     }
-
     .drop-box {
       background: #ffffff; border: 2px dashed #e2d8df; border-radius: 26px;
       padding: 46px 24px; text-align: center; box-shadow: 0 14px 35px rgba(0, 0, 0, 0.04);
-      transition: border-color 0.2s, background 0.2s;
     }
     .drop-box.dragover { border-color: var(--rose); background: #fff8f9; }
-    .cards-illustration {
-      display: flex; justify-content: center; align-items: center; margin-bottom: 18px; height: 68px;
-    }
-    .mini-card-tile {
-      width: 44px; height: 56px; border-radius: 8px; border: 2.5px solid #191817;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-    }
+    .cards-illustration { display: flex; justify-content: center; align-items: center; margin-bottom: 18px; height: 68px; }
+    .mini-card-tile { width: 44px; height: 56px; border-radius: 8px; border: 2.5px solid #191817; }
     .tile-1 { background: #f3c69f; transform: rotate(-12deg) translateX(8px); }
     .tile-2 { background: #9bc1bc; transform: translateY(-4px); z-index: 2; }
     .tile-3 { background: #f4a6b8; transform: rotate(12deg) translateX(-8px); }
-
     .btn-select-photos {
       background: var(--rose); color: #fff; border: none; border-radius: 999px;
       padding: 13px 28px; font-size: 14px; font-weight: 700; cursor: pointer;
       box-shadow: 0 6px 18px rgba(220, 53, 88, 0.28); margin-bottom: 12px;
     }
     .drop-hint { font-size: 12px; color: #8c8780; }
-
     .right-column-footer { margin-top: 14px; text-align: center; }
     .users-counter {
       display: inline-flex; align-items: center; gap: 7px; background: #ffffff;
@@ -149,112 +131,56 @@
     }
     .dot-rose { width: 7px; height: 7px; border-radius: 50%; background: var(--rose); display: inline-block; }
     .reviews-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; text-align: left; }
-    .review-tile {
-      background: #ffffff; border: 1px solid var(--border-soft); border-radius: 16px; padding: 12px 14px;
-    }
+    .review-tile { background: #ffffff; border: 1px solid var(--border-soft); border-radius: 16px; padding: 12px 14px; }
 
-    /* ================= 3. MUZEY XONASI KO'RINISHI ================= */
-    #gallery-screen { display: none; position: fixed; inset: 0; z-index: 20; overflow: hidden; }
-    .gallery-viewport {
-      width: 100%; height: 100%; position: relative; display: flex; flex-direction: column;
-      justify-content: space-between; transition: background 0.4s ease;
-    }
+    /* 3. HAQIQIY 3D MUZEY XONASI (THREE.JS) */
+    #gallery-screen { display: none; position: fixed; inset: 0; z-index: 20; overflow: hidden; background: #f3f1ed; }
+    #three-canvas-wrap { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
 
-    /* Sahna mavzulari (Oddiy va Emotsiyaga boy) */
-    .theme-light_gallery {
-      background: linear-gradient(180deg, #e9e4dc 0%, #f5f2ec 58%, #e5dfd5 58.2%, #f3efe8 100%);
-    }
-    .theme-dark_gallery {
-      background: linear-gradient(180deg, #0d0d10 0%, #17171d 58%, #09090b 58.2%, #141419 100%);
-      color: #f4f4f5;
-    }
-    .theme-marry_me {
-      background: linear-gradient(180deg, #f8dce2 0%, #fff0f3 58%, #b91c1c 58.2%, #991b1b 100%);
-    }
-    .theme-wedding_invite {
-      background: linear-gradient(180deg, #f7ecd9 0%, #fffbeb 58%, #e7d7be 58.2%, #f5ebd9 100%);
-    }
-    .theme-one_on_one {
-      background: linear-gradient(180deg, #c99b68 0%, #f3e1c7 58%, #c69258 58.2%, #dfa96f 100%);
-    }
-
-    /* Yuqori boshqaruv paneli */
     .gallery-topbar {
-      position: relative; z-index: 15; padding: 16px 20px;
-      display: flex; justify-content: space-between; align-items: center;
+      position: relative; z-index: 15; padding: 14px 18px;
+      display: flex; justify-content: space-between; align-items: center; pointer-events: none;
     }
+    .gallery-topbar button { pointer-events: auto; }
     .circle-back-btn {
-      width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.92);
-      border: 1px solid rgba(0,0,0,0.06); font-size: 16px; font-weight: 700; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.92);
+      border: 1px solid rgba(0,0,0,0.08); font-size: 18px; font-weight: 700; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.08);
     }
     .gallery-actions { display: flex; align-items: center; gap: 10px; }
     .btn-edit-museum {
-      background: rgba(255,255,255,0.95); color: #191817; border: none; border-radius: 999px;
-      padding: 10px 18px; font-size: 13px; font-weight: 700; cursor: pointer;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+      background: rgba(255,255,255,0.95); color: #191817; border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 999px; padding: 9px 16px; font-size: 13px; font-weight: 700; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
     }
     .btn-share-museum {
       background: var(--rose); color: #fff; border: none; border-radius: 999px;
-      padding: 10px 18px; font-size: 13px; font-weight: 700; cursor: pointer;
-      box-shadow: 0 4px 16px rgba(220, 53, 88, 0.3);
+      padding: 9px 18px; font-size: 13px; font-weight: 700; cursor: pointer;
+      box-shadow: 0 4px 16px rgba(220, 53, 88, 0.28);
     }
 
-    /* Markaziy devor, rasmlar va sahna bezaklari */
-    .room-stage {
-      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 0 18px; position: relative; z-index: 10;
-    }
-    .room-heading {
-      font-family: 'Playfair Display', Georgia, serif; font-size: 26px; font-weight: 800;
-      margin-bottom: 4px; text-align: center;
-    }
-    .room-sub-banner {
-      font-size: 13px; font-weight: 700; color: var(--rose); margin-bottom: 14px; text-align: center;
+    .scene-overlay-badge {
+      position: relative; z-index: 12; margin: 4px auto 0; pointer-events: none;
+      background: rgba(255,255,255,0.88); backdrop-filter: blur(8px);
+      padding: 6px 16px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      color: #191817; box-shadow: 0 4px 14px rgba(0,0,0,0.08); display: none;
     }
 
-    .frames-carousel {
-      width: 100%; max-width: 980px; display: grid;
-      grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: center;
-    }
-    @media (max-width: 760px) { .frames-carousel { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
-
-    .wall-frame {
-      background: #ffffff; border: 7px solid #d4af37; border-radius: 6px;
-      aspect-ratio: 4 / 3; overflow: hidden; position: relative; cursor: pointer;
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.18); transition: transform 0.25s;
-    }
-    .wall-frame:hover { transform: translateY(-4px) scale(1.01); }
-    .wall-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .wall-frame .frame-caption {
-      position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.45);
-      color: #fff; font-size: 11px; padding: 4px 8px; text-align: center;
-    }
-
-    /* Sahna pastki detallari (To'y taklifnomasi kartasi, Marry me yozuvi, 1:1 chat/taklif) */
-    .scene-footer-card {
-      margin-top: 16px; background: rgba(255,255,255,0.94); backdrop-filter: blur(8px);
-      border: 1px solid rgba(0,0,0,0.08); border-radius: 18px; padding: 12px 18px;
-      max-width: 520px; width: 100%; text-align: center; color: #191817;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
-    }
-
-    /* Pastki o'ng burchakdagi ovoz va 0/24 ko'rildi */
     .gallery-bottom-right {
-      position: absolute; right: 18px; bottom: 18px; z-index: 15;
+      position: absolute; right: 16px; bottom: 16px; z-index: 15;
       display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
     }
     .sound-circle {
-      width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.92);
-      border: 1px solid rgba(0,0,0,0.06); cursor: pointer; font-size: 16px;
+      width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.92);
+      border: 1px solid rgba(0,0,0,0.08); cursor: pointer; font-size: 16px;
       display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
     }
     .viewed-pill {
-      background: rgba(255,255,255,0.92); color: #333; padding: 6px 12px;
+      background: rgba(255,255,255,0.94); color: #333; padding: 6px 12px;
       border-radius: 999px; font-size: 12px; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
     }
 
-    /* ================= 4. MUZEYNI O'ZGARTIRISH MODALI ================= */
+    /* 4. MUZEYNI O'ZGARTIRISH MODALI */
     .modal-backdrop {
       display: none; position: fixed; inset: 0; z-index: 40;
       background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(4px);
@@ -272,7 +198,6 @@
       width: 32px; height: 32px; border-radius: 50%; border: none; background: #f3f2ef;
       font-size: 15px; font-weight: 700; cursor: pointer;
     }
-
     .pill-tabs {
       display: flex; gap: 6px; background: #f5f3ef; padding: 5px; border-radius: 999px;
       margin-bottom: 18px; overflow-x: auto;
@@ -282,20 +207,15 @@
       font-size: 13px; font-weight: 600; color: #6e6a64; cursor: pointer; white-space: nowrap;
     }
     .pill-tab.active { background: #ffffff; color: #191817; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-
     .group-title { font-size: 13px; font-weight: 700; color: #44403c; margin: 12px 0 10px; }
     .scene-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
     .scene-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
-
     .scene-option {
       border: 2px solid #ebe7e0; border-radius: 16px; overflow: hidden; cursor: pointer;
-      background: #faf9f7; text-align: center; position: relative; transition: 0.2s;
+      background: #faf9f7; text-align: center; position: relative;
     }
     .scene-option.active { border-color: var(--rose); background: #fff5f7; }
-    .scene-thumb {
-      height: 82px; display: flex; align-items: center; justify-content: center;
-      font-size: 32px; position: relative;
-    }
+    .scene-thumb { height: 80px; display: flex; align-items: center; justify-content: center; font-size: 30px; position: relative; }
     .tag-new {
       position: absolute; top: 7px; left: 7px; background: #f97316; color: #fff;
       font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
@@ -307,29 +227,22 @@
     }
     .scene-option.active .check-badge { display: flex; }
     .scene-name { padding: 8px 6px; font-size: 12px; font-weight: 700; color: #191817; background: #fff; }
-
     .field-block { margin-bottom: 14px; }
     .field-label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: #292524; margin-bottom: 6px; }
-    .field-input {
-      width: 100%; padding: 12px 14px; border: 1.5px solid #e5e0d8; border-radius: 14px;
-      font-size: 14px; outline: none; background: #fff;
-    }
+    .field-input { width: 100%; padding: 12px 14px; border: 1.5px solid #e5e0d8; border-radius: 14px; font-size: 14px; outline: none; }
     .field-input:focus { border-color: var(--rose); }
     .field-help { font-size: 11px; color: #8c8780; margin-top: 4px; }
-
     .radio-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .radio-pill {
       border: 1.5px solid #e5e0d8; border-radius: 14px; padding: 11px 12px;
       font-size: 12px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px;
     }
-    .radio-pill.active { border-color: var(--rose); background: #fff5f7; color: #191817; }
-
+    .radio-pill.active { border-color: var(--rose); background: #fff5f7; }
     .btn-black-done {
       width: 100%; background: #191817; color: #fff; border: none; border-radius: 999px;
       padding: 15px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 8px;
     }
 
-    /* Yurakchali QR */
     .heart-qr-box {
       position: relative; width: 195px; height: 195px; margin: 16px auto;
       background: #fff0f3; border: 3px solid var(--rose); border-radius: 28px;
@@ -352,22 +265,18 @@
         <div class="arch">🏛️✨</div>
         <div class="badge-mini">3D galereya va 1:1 sayr</div>
       </div>
-
       <div class="step-list">
         <div class="step-row"><span class="step-num">1</span><span>Rasmlarni tanlang</span></div>
         <div class="step-row"><span class="step-num">2</span><span>Muzey bir zumda tayyor</span></div>
         <div class="step-row"><span class="step-num">3</span><span>Havola yoki QR bilan yuboring</span></div>
       </div>
-
       <div class="browser-note">Brauzer ochilmadimi? Tugmani yana bir marta bosing</div>
-
       <div class="feedback-header">Foydalanuvchilar fikri</div>
       <div class="feedback-card">
         <div class="stars">★★★★★</div>
         <div class="feedback-text">"Sevgilimga atalgan"</div>
         <div class="feedback-author">— Muhammadrizo</div>
       </div>
-
       <button class="btn-main-rose" onclick="goToLanding()">Saytda davom etish →</button>
     </div>
   </div>
@@ -375,16 +284,14 @@
   <!-- 2. ASOSIY SAYT -->
   <div id="landing-screen">
     <nav class="navbar">
-      <div class="logo-wrap" onclick="goToLanding()">
-        <span>🏛️</span><span>Muzeycha</span>
-      </div>
+      <div class="logo-wrap" onclick="goToLanding()"><span>🏛️</span><span>Muzeycha</span></div>
       <div class="nav-right">
         <select class="nav-pill" id="lang-switcher" onchange="applyLanguage(this.value)">
           <option value="uz">🌐 O‘zbekcha ⌄</option>
           <option value="en">🌐 English ⌄</option>
           <option value="ru">🌐 Русский ⌄</option>
         </select>
-        <button class="nav-pill" onclick="openGallery(true)">Muzeylarim</button>
+        <button class="nav-pill" onclick="openGallery3D(true)">Muzeylarim</button>
       </div>
     </nav>
 
@@ -410,7 +317,7 @@
             <div class="mini-card-tile tile-2"></div>
             <div class="mini-card-tile tile-3"></div>
           </div>
-          <input type="file" id="landing-photos" multiple accept="image/*" style="display:none;" onchange="handleFileSelection(event)">
+          <input type="file" id="landing-photos" multiple accept="image/*" style="display:none;" onchange="handleFileSelection(event, false)">
           <button class="btn-select-photos" onclick="document.getElementById('landing-photos').click()">Rasmlarni tanlash</button>
           <div class="drop-hint">yoki shu yerga tashlang · rasm va 10 MB gacha video</div>
         </div>
@@ -437,30 +344,23 @@
     </main>
   </div>
 
-  <!-- 3. MUZEY XONASI -->
+  <!-- 3. HAQIQIY 3D MUZEY XONASI -->
   <div id="gallery-screen">
-    <div class="gallery-viewport theme-light_gallery" id="gallery-bg">
-      <div class="gallery-topbar">
-        <button class="circle-back-btn" onclick="backToHome()">‹</button>
-        <div class="gallery-actions">
-          <button class="btn-edit-museum" onclick="openEditModal()">✏️ Muzeyni o‘zgartirish</button>
-          <button class="btn-share-museum" onclick="openShareModal()">📤 Ulashish</button>
-        </div>
+    <div class="gallery-topbar">
+      <button class="circle-back-btn" onclick="backToHome()">‹</button>
+      <div class="gallery-actions">
+        <button class="btn-edit-museum" onclick="openEditModal()">✏️ Muzeyni o‘zgartirish</button>
+        <button class="btn-share-museum" onclick="openShareModal()">📤 Ulashish</button>
       </div>
+    </div>
 
-      <div class="room-stage">
-        <div class="room-heading" id="room-title-display">Bizning muzeyimiz</div>
-        <div class="room-sub-banner" id="room-sub-display"></div>
+    <div class="scene-overlay-badge" id="scene-info-badge"></div>
 
-        <div class="frames-carousel" id="frames-grid"></div>
+    <div id="three-canvas-wrap"></div>
 
-        <div class="scene-footer-card" id="scene-info-card" style="display:none;"></div>
-      </div>
-
-      <div class="gallery-bottom-right">
-        <button class="sound-circle" id="sound-btn" onclick="toggleAudio()">🔇</button>
-        <div class="viewed-pill" id="viewed-counter">👁 0 / 24 ko‘rildi</div>
-      </div>
+    <div class="gallery-bottom-right">
+      <button class="sound-circle" id="sound-btn" onclick="toggleAudio()">🔇</button>
+      <div class="viewed-pill" id="viewed-counter">👁 0 / 24 ko‘rildi</div>
     </div>
   </div>
 
@@ -479,7 +379,6 @@
         <button class="pill-tab" data-tab="panel-rasmlar" onclick="switchModalTab('panel-rasmlar')">Rasmlar <span id="photo-count-tab">0</span></button>
       </div>
 
-      <!-- TAB: SAHNA -->
       <div id="panel-sahna" class="tab-panel">
         <div class="group-title">Oddiy sahna</div>
         <div class="scene-grid-2">
@@ -509,7 +408,6 @@
           </div>
         </div>
 
-        <!-- Marry me yozuvi -->
         <div id="marry-fields" style="display:none;">
           <div class="field-block">
             <div class="field-label"><span>Yozuv</span><span id="marry-len" style="color:#888; font-weight:500;">0/30</span></div>
@@ -518,7 +416,6 @@
           </div>
         </div>
 
-        <!-- To'y taklifnomasi maydonlari -->
         <div id="wedding-fields" style="display:none;">
           <div class="field-block">
             <div class="field-label"><span>To‘y sanasi</span></div>
@@ -534,29 +431,22 @@
           <div class="field-block">
             <div class="field-label"><span>To‘yxona manzili</span></div>
             <input type="text" id="wedding-venue" class="field-input" placeholder="https://yandex.uz/maps/...">
-            <div class="field-help">Yandex yoki Googledan restoran manzilini joylang.</div>
           </div>
           <div class="field-block">
             <div class="field-label"><span>To‘yona uchun karta raqami</span><span style="color:#888; font-weight:400;">ixtiyoriy</span></div>
             <input type="text" id="wedding-card" class="field-input" placeholder="8600 1234 5678 9012">
-            <div class="field-help">Mehmonlar «To‘yonamat» yonida raqamni nusxalab, o‘z ilovasidan pul o‘tkazadi.</div>
           </div>
         </div>
       </div>
 
-      <!-- TAB: QAHRAMON -->
       <div id="panel-qahramon" class="tab-panel" style="display:none;">
         <div class="scene-grid-3">
-          <div class="scene-option active" onclick="selectAvatar('🐧 Pingvin', this)"><div class="scene-thumb">🐧<span class="check-badge">✓</span></div><div class="scene-name">Pingvin</div></div>
-          <div class="scene-option" onclick="selectAvatar('🧸 Ayiqcha', this)"><div class="scene-thumb">🧸<span class="check-badge">✓</span></div><div class="scene-name">Ayiqcha</div></div>
-          <div class="scene-option" onclick="selectAvatar('🐰 Quyoncha', this)"><div class="scene-thumb">🐰<span class="check-badge">✓</span></div><div class="scene-name">Quyoncha</div></div>
-          <div class="scene-option" onclick="selectAvatar('💑 Juftlik', this)"><div class="scene-thumb">💑<span class="check-badge">✓</span></div><div class="scene-name">Juftlik</div></div>
-          <div class="scene-option" onclick="selectAvatar('🐼 Panda', this)"><div class="scene-thumb">🐼<span class="check-badge">✓</span></div><div class="scene-name">Panda</div></div>
-          <div class="scene-option" onclick="selectAvatar('🐱 Mushukcha', this)"><div class="scene-thumb">🐱<span class="check-badge">✓</span></div><div class="scene-name">Mushukcha</div></div>
+          <div class="scene-option active" onclick="selectAvatar('penguin', this)"><div class="scene-thumb">🐧<span class="check-badge">✓</span></div><div class="scene-name">Pingvin</div></div>
+          <div class="scene-option" onclick="selectAvatar('couple', this)"><div class="scene-thumb">💑<span class="check-badge">✓</span></div><div class="scene-name">Yigit & Qiz</div></div>
+          <div class="scene-option" onclick="selectAvatar('none', this)"><div class="scene-thumb">🏛️<span class="check-badge">✓</span></div><div class="scene-name">Qahramonsiz</div></div>
         </div>
       </div>
 
-      <!-- TAB: NOM -->
       <div id="panel-nom" class="tab-panel" style="display:none;">
         <div class="field-block">
           <div class="field-label"><span>Muzey nomi</span></div>
@@ -568,12 +458,10 @@
         </div>
       </div>
 
-      <!-- TAB: RASMLAR -->
       <div id="panel-rasmlar" class="tab-panel" style="display:none;">
         <div class="field-block">
           <div class="field-label"><span>Suratlarni tanlang (24 tagacha)</span></div>
           <input type="file" multiple accept="image/*" class="field-input" onchange="handleFileSelection(event, true)">
-          <div class="field-help">Tanlangan rasmlar muzey devorlariga darhol joylanadi.</div>
         </div>
       </div>
 
@@ -620,7 +508,7 @@
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
     if (tg) tg.expand();
 
-    const defaultSamples = [
+    const defaultGalleryPhotos = [
       "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80",
       "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=700&q=80",
       "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=700&q=80",
@@ -629,12 +517,16 @@
       "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80"
     ];
 
-    let photos = [...defaultSamples];
+    let photos = [...defaultGalleryPhotos];
     let viewedSet = new Set();
     let activeScene = "light_gallery";
-    let activeAvatar = "🐧 Pingvin";
+    let activeAvatar = "penguin";
     let weddingSide = "Kuyov tomoni (smoking)";
     let audioPlaying = false;
+
+    let scene3D, camera3D, renderer3D, controls3D, roomGroup3D, avatarGroup3D;
+    let framePlanes3D = [];
+    let is3DReady = false;
 
     function goToLanding() {
       document.getElementById("intro-screen").style.display = "none";
@@ -646,11 +538,18 @@
       document.getElementById("landing-screen").style.display = "block";
     }
 
-    function openGallery(openModalDirectly = false) {
+    function openGallery3D(openModalDirectly = false) {
       document.getElementById("intro-screen").style.display = "none";
       document.getElementById("landing-screen").style.display = "none";
       document.getElementById("gallery-screen").style.display = "block";
-      renderGallery();
+
+      if (!is3DReady) {
+        initThreeGallery();
+      } else {
+        onResize3D();
+      }
+      rebuild3DRoom();
+      updateBadgeText();
       if (openModalDirectly) openEditModal();
     }
 
@@ -658,25 +557,29 @@
       const files = Array.from(event.target.files).slice(0, 24);
       if (!files.length) return;
       const loaded = [];
-      let count = 0;
-      files.forEach((f) => {
+      let doneCount = 0;
+
+      files.forEach((file) => {
         const reader = new FileReader();
         reader.onload = (ev) => {
           loaded.push(ev.target.result);
-          count++;
-          if (count === files.length) {
+          doneCount++;
+          if (doneCount === files.length) {
             photos = loaded;
             viewedSet.clear();
+            updateViewedCount();
             document.getElementById("photo-count-tab").innerText = photos.length;
-            if (stayInModal) renderGallery();
-            else openGallery(false);
+            if (!stayInModal) {
+              openGallery3D(false);
+            } else {
+              rebuild3DRoom();
+            }
           }
         };
-        reader.readAsDataURL(f);
+        reader.readAsDataURL(file);
       });
     }
 
-    // Drag & Drop qo'llab-quvvatlash
     const dropZone = document.getElementById("drop-zone");
     dropZone.addEventListener("dragover", (e) => { e.preventDefault(); dropZone.classList.add("dragover"); });
     dropZone.addEventListener("dragleave", () => dropZone.classList.remove("dragover"));
@@ -684,75 +587,267 @@
       e.preventDefault();
       dropZone.classList.remove("dragover");
       if (e.dataTransfer.files.length) {
-        handleFileSelection({ target: { files: e.dataTransfer.files } });
+        handleFileSelection({ target: { files: e.dataTransfer.files } }, false);
       }
     });
 
-    function renderGallery() {
-      const bg = document.getElementById("gallery-bg");
-      bg.className = `gallery-viewport theme-${activeScene}`;
+    function initThreeGallery() {
+      is3DReady = true;
+      const wrap = document.getElementById("three-canvas-wrap");
+      scene3D = new THREE.Scene();
 
-      const title = document.getElementById("museum-title-input").value || "Bizning muzeyimiz";
-      const couple = document.getElementById("couple-names-input").value.trim();
-      document.getElementById("room-title-display").innerText = title;
+      camera3D = new THREE.PerspectiveCamera(56, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
+      camera3D.position.set(0, 1.9, 5.6);
 
-      const subEl = document.getElementById("room-sub-display");
-      const infoCard = document.getElementById("scene-info-card");
+      renderer3D = new THREE.WebGLRenderer({ antialias: true });
+      renderer3D.setSize(wrap.clientWidth, wrap.clientHeight);
+      renderer3D.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      wrap.appendChild(renderer3D.domElement);
 
-      if (activeScene === "marry_me") {
-        const note = document.getElementById("marry-text").value.trim() || "MARRY ME 💍";
-        subEl.innerText = couple ? `${couple} · ${note}` : note;
-        infoCard.style.display = "block";
-        infoCard.innerHTML = `🌹 <b>${note}</b> — ${activeAvatar} hamrohligida maxsus romantik sahna`;
-      } else if (activeScene === "wedding_invite") {
-        const wDate = document.getElementById("wedding-date").value || "Tez kunda";
-        const venue = document.getElementById("wedding-venue").value.trim();
-        const card = document.getElementById("wedding-card").value.trim();
-        subEl.innerText = `💌 To‘y taklifnomasi · ${weddingSide}`;
-        infoCard.style.display = "block";
-        infoCard.innerHTML = `
-          <div>📅 Sana: <b>${wDate}</b> · ${weddingSide}</div>
-          ${venue ? `<div style="margin-top:4px;">📍 <a href="${venue}" target="_blank" style="color:#dc3558; font-weight:700;">To‘yxona manzilini ochish</a></div>` : ""}
-          ${card ? `<div style="margin-top:4px;">💳 To‘yonamat: <b>${card}</b></div>` : ""}
-        `;
-      } else if (activeScene === "one_on_one") {
-        subEl.innerText = couple ? `🤝 1:1 — Birga aylanish (${couple})` : "🤝 1:1 — Birga aylanish sahnasi";
-        infoCard.style.display = "block";
-        infoCard.innerHTML = `✨ Ikki kishilik zal · Qahramon: <b>${activeAvatar}</b>`;
-      } else {
-        subEl.innerText = couple || "";
-        infoCard.style.display = "none";
-      }
+      controls3D = new THREE.OrbitControls(camera3D, renderer3D.domElement);
+      controls3D.enableDamping = true;
+      controls3D.target.set(0, 1.5, -1.5);
+      controls3D.maxPolarAngle = Math.PI / 2 - 0.04;
+      controls3D.minDistance = 2.2;
+      controls3D.maxDistance = 10;
 
-      const grid = document.getElementById("frames-grid");
-      grid.innerHTML = "";
-      photos.slice(0, 6).forEach((src, idx) => {
-        const frame = document.createElement("div");
-        frame.className = "wall-frame";
-        frame.onclick = () => {
-          viewedSet.add(idx);
+      // Ramkaga bosganda ko'rilganini hisoblash
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+      renderer3D.domElement.addEventListener("click", (e) => {
+        const rect = renderer3D.domElement.getBoundingClientRect();
+        pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera3D);
+        const hits = raycaster.intersectObjects(framePlanes3D);
+        if (hits.length > 0 && typeof hits[0].object.userData.photoIndex === "number") {
+          viewedSet.add(hits[0].object.userData.photoIndex);
           updateViewedCount();
-        };
-        frame.innerHTML = `
-          <img src="${src}" alt="Xotira ${idx + 1}">
-          <div class="frame-caption">#${idx + 1} · Ko‘rish uchun bosing</div>
-        `;
-        grid.appendChild(frame);
+        }
       });
 
-      updateViewedCount();
+      const amb = new THREE.AmbientLight(0xffffff, 0.92);
+      scene3D.add(amb);
+
+      const dir = new THREE.DirectionalLight(0xfffaf0, 0.7);
+      dir.position.set(3, 8, 5);
+      scene3D.add(dir);
+
+      roomGroup3D = new THREE.Group();
+      scene3D.add(roomGroup3D);
+
+      animate3D();
+    }
+
+    function createRoomTitleSprite(titleText) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 768;
+      canvas.height = 140;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "rgba(255,255,255,0.92)";
+      ctx.fillRect(0, 0, 768, 140);
+      ctx.fillStyle = "#191817";
+      ctx.font = "bold 40px Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.fillText(titleText, 384, 84);
+
+      const tex = new THREE.CanvasTexture(canvas);
+      const mesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(3.4, 0.62),
+        new THREE.MeshBasicMaterial({ map: tex, transparent: true })
+      );
+      mesh.position.set(0, 3.35, -4.85);
+      return mesh;
+    }
+
+    function createPenguin3D() {
+      const g = new THREE.Group();
+      const dark = new THREE.MeshStandardMaterial({ color: 0x1f2937, roughness: 0.7 });
+      const white = new THREE.MeshStandardMaterial({ color: 0xf9fafb, roughness: 0.75 });
+      const orange = new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.5 });
+
+      const body = new THREE.Mesh(new THREE.SphereGeometry(0.32, 24, 24), dark);
+      body.scale.set(0.95, 1.25, 0.9);
+      body.position.y = 0.42;
+
+      const belly = new THREE.Mesh(new THREE.SphereGeometry(0.24, 20, 20), white);
+      belly.scale.set(0.85, 1.05, 0.5);
+      belly.position.set(0, 0.39, 0.14);
+
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.22, 24, 24), dark);
+      head.position.set(0, 0.85, 0.02);
+
+      const beak = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.13, 14), orange);
+      beak.rotation.x = Math.PI / 2;
+      beak.position.set(0, 0.82, 0.25);
+
+      const wingL = new THREE.Mesh(new THREE.SphereGeometry(0.08, 16, 16), dark);
+      wingL.scale.set(0.5, 2.1, 0.85);
+      wingL.rotation.z = 0.25;
+      wingL.position.set(-0.3, 0.44, 0.02);
+
+      const wingR = new THREE.Mesh(new THREE.SphereGeometry(0.08, 16, 16), dark);
+      wingR.scale.set(0.5, 2.1, 0.85);
+      wingR.rotation.z = -0.25;
+      wingR.position.set(0.3, 0.44, 0.02);
+
+      const footL = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.04, 0.18), orange);
+      footL.position.set(-0.12, 0.02, 0.06);
+      const footR = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.04, 0.18), orange);
+      footR.position.set(0.12, 0.02, 0.06);
+
+      g.add(body, belly, head, beak, wingL, wingR, footL, footR);
+      return g;
+    }
+
+    function createCouple3D() {
+      const g = new THREE.Group();
+      const skin = new THREE.MeshStandardMaterial({ color: 0xffd5b8, roughness: 0.7 });
+      const suit = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.65 });
+      const dress = new THREE.MeshStandardMaterial({ color: 0xe11d48, roughness: 0.6 });
+
+      // Yigit
+      const boy = new THREE.Group();
+      const bBody = new THREE.Mesh(new THREE.SphereGeometry(0.22, 20, 20), suit);
+      bBody.scale.set(1, 1.5, 0.75);
+      bBody.position.y = 0.65;
+      const bHead = new THREE.Mesh(new THREE.SphereGeometry(0.19, 20, 20), skin);
+      bHead.position.y = 1.15;
+      boy.add(bBody, bHead);
+      boy.position.set(-0.38, 0, 0);
+
+      // Qiz
+      const girl = new THREE.Group();
+      const gSkirt = new THREE.Mesh(new THREE.SphereGeometry(0.28, 20, 20), dress);
+      gSkirt.scale.set(1, 1.2, 0.85);
+      gSkirt.position.y = 0.55;
+      const gHead = new THREE.Mesh(new THREE.SphereGeometry(0.18, 20, 20), skin);
+      gHead.position.y = 1.12;
+      girl.add(gSkirt, gHead);
+      girl.position.set(0.38, 0, 0);
+
+      g.add(boy, girl);
+      return g;
+    }
+
+    function rebuild3DRoom() {
+      if (!is3DReady) return;
+      while (roomGroup3D.children.length > 0) roomGroup3D.remove(roomGroup3D.children[0]);
+      framePlanes3D = [];
+
+      const isDark = activeScene === "dark_gallery";
+      scene3D.background = new THREE.Color(
+        isDark ? 0x111115 :
+        activeScene === "marry_me" ? 0xfff0f3 :
+        activeScene === "one_on_one" ? 0xf5e6cf :
+        0xf3f1ed
+      );
+
+      // Pol
+      const floorMat = new THREE.MeshStandardMaterial({
+        color: isDark ? 0x1b1b22 : (activeScene === "one_on_one" ? 0xd8b48a : 0xeae6df),
+        roughness: 0.65
+      });
+      const floor = new THREE.Mesh(new THREE.PlaneGeometry(13, 13), floorMat);
+      floor.rotation.x = -Math.PI / 2;
+      roomGroup3D.add(floor);
+
+      // Orqa devor
+      const wallMat = new THREE.MeshStandardMaterial({ color: isDark ? 0x18181f : 0xffffff, roughness: 0.85 });
+      const backWall = new THREE.Mesh(new THREE.BoxGeometry(11, 4.2, 0.15), wallMat);
+      backWall.position.set(0, 2.1, -5);
+      roomGroup3D.add(backWall);
+
+      // Muzey sarlavhasi
+      const titleVal = document.getElementById("museum-title-input").value || "Bizning muzeyimiz";
+      roomGroup3D.add(createRoomTitleSprite(titleVal));
+
+      // Devordagi ramkalar va yuklangan rasmlar
+      const slots = [
+        [-3.4, 1.85, -4.88, 0],
+        [0, 1.85, -4.88, 0],
+        [3.4, 1.85, -4.88, 0],
+        [-5.35, 1.85, -2.2, Math.PI / 2],
+        [-5.35, 1.85, 0.6, Math.PI / 2],
+        [5.35, 1.85, -1.0, -Math.PI / 2]
+      ];
+
+      const loader = new THREE.TextureLoader();
+      slots.forEach((slot, idx) => {
+        const fg = new THREE.Group();
+        const goldFrame = new THREE.Mesh(
+          new THREE.BoxGeometry(2.15, 1.55, 0.08),
+          new THREE.MeshStandardMaterial({ color: 0xd4af37, roughness: 0.4 })
+        );
+        const picPlane = new THREE.Mesh(
+          new THREE.PlaneGeometry(1.92, 1.34),
+          new THREE.MeshBasicMaterial({ color: 0xd8d8d8 })
+        );
+        picPlane.position.z = 0.05;
+        picPlane.userData.photoIndex = idx;
+
+        const imgUrl = photos[idx % photos.length];
+        loader.load(imgUrl, (tex) => {
+          picPlane.material = new THREE.MeshBasicMaterial({ map: tex });
+        });
+
+        fg.add(goldFrame, picPlane);
+        fg.position.set(slot[0], slot[1], slot[2]);
+        fg.rotation.y = slot[3];
+        roomGroup3D.add(fg);
+        framePlanes3D.push(picPlane);
+      });
+
+      // Qahramon
+      if (activeAvatar === "penguin") {
+        avatarGroup3D = createPenguin3D();
+        avatarGroup3D.position.set(0, 0, -0.4);
+        roomGroup3D.add(avatarGroup3D);
+      } else if (activeAvatar === "couple") {
+        avatarGroup3D = createCouple3D();
+        avatarGroup3D.position.set(0, 0, -0.4);
+        roomGroup3D.add(avatarGroup3D);
+      } else {
+        avatarGroup3D = null;
+      }
+    }
+
+    function updateBadgeText() {
+      const badge = document.getElementById("scene-info-badge");
+      const couple = document.getElementById("couple-names-input").value.trim();
+      const note = document.getElementById("marry-text").value.trim();
+
+      if (activeScene === "marry_me") {
+        badge.style.display = "block";
+        badge.innerText = `💍 ${note || "MARRY ME"}${couple ? " · " + couple : ""}`;
+      } else if (activeScene === "one_on_one") {
+        badge.style.display = "block";
+        badge.innerText = `🤝 1:1 Birga aylanish${couple ? " · " + couple : ""}`;
+      } else if (activeScene === "wedding_invite") {
+        const dt = document.getElementById("wedding-date").value;
+        badge.style.display = "block";
+        badge.innerText = `💌 To‘y taklifnomasi · ${weddingSide}${dt ? " · " + dt : ""}`;
+      } else {
+        badge.style.display = "none";
+      }
     }
 
     function updateViewedCount() {
-      document.getElementById("viewed-counter").innerText = `👁 ${viewedSet.size} / ${Math.max(photos.length, 24)} ko‘rildi`;
+      document.getElementById("viewed-counter").innerText = `👁 ${viewedSet.size} / 24 ko‘rildi`;
     }
 
-    function openEditModal() {
-      document.getElementById("edit-modal").classList.add("active");
+    function animate3D() {
+      requestAnimationFrame(animate3D);
+      if (!is3DReady || document.getElementById("gallery-screen").style.display === "none") return;
+      if (avatarGroup3D) {
+        avatarGroup3D.rotation.y = Math.sin(Date.now() * 0.0012) * 0.25;
+      }
+      controls3D.update();
+      renderer3D.render(scene3D, camera3D);
     }
-    function closeEditModal() {
-      document.getElementById("edit-modal").classList.remove("active");
-    }
+
+    function openEditModal() { document.getElementById("edit-modal").classList.add("active"); }
+    function closeEditModal() { document.getElementById("edit-modal").classList.remove("active"); }
 
     function switchModalTab(panelId) {
       document.querySelectorAll(".pill-tab").forEach((t) => t.classList.remove("active"));
@@ -765,7 +860,6 @@
       activeScene = sceneKey;
       document.querySelectorAll("#panel-sahna .scene-option").forEach((o) => o.classList.remove("active"));
       el.classList.add("active");
-
       document.getElementById("marry-fields").style.display = sceneKey === "marry_me" ? "block" : "none";
       document.getElementById("wedding-fields").style.display = sceneKey === "wedding_invite" ? "block" : "none";
     }
@@ -776,14 +870,15 @@
       el.classList.add("active");
     }
 
-    function selectAvatar(name, el) {
-      activeAvatar = name;
+    function selectAvatar(mode, el) {
+      activeAvatar = mode;
       document.querySelectorAll("#panel-qahramon .scene-option").forEach((o) => o.classList.remove("active"));
       el.classList.add("active");
     }
 
     function saveAndApplyChanges() {
-      renderGallery();
+      rebuild3DRoom();
+      updateBadgeText();
       closeEditModal();
       if (activeScene === "marry_me" && !audioPlaying) toggleAudio();
     }
@@ -801,20 +896,14 @@
       audioPlaying = !audioPlaying;
     }
 
-    function openShareModal() {
-      document.getElementById("share-modal").classList.add("active");
-    }
-    function closeShareModal() {
-      document.getElementById("share-modal").classList.remove("active");
-    }
+    function openShareModal() { document.getElementById("share-modal").classList.add("active"); }
+    function closeShareModal() { document.getElementById("share-modal").classList.remove("active"); }
 
     function completePaymeDemo() {
       document.getElementById("pay-step").style.display = "none";
       document.getElementById("qr-step").style.display = "block";
-
       const link = `https://t.me/Muzeychabot?start=museum_${Math.floor(100000 + Math.random() * 900000)}`;
       document.getElementById("generated-link").value = link;
-
       const target = document.getElementById("qr-code-target");
       target.innerHTML = "";
       new QRCode(target, {
@@ -839,15 +928,25 @@
       const d = document.getElementById("main-desc");
       if (lang === "en") {
         h.innerHTML = "Create a <em>little museum</em> from your photos";
-        d.innerText = "Select photos and videos — they appear on gallery walls right away. Explore inside, then send to your loved one via link or heart QR.";
+        d.innerText = "Select photos and videos — they appear on 3D gallery walls right away. Walk inside and share via link or heart QR.";
       } else if (lang === "ru") {
         h.innerHTML = "Создайте <em>небольшой музей</em> из ваших фото";
-        d.innerText = "Выберите фото и видео — они сразу появятся на стенах галереи. Прогуляйтесь внутри и отправьте ссылку или QR-код.";
+        d.innerText = "Выберите фото и видео — они сразу появятся на стенах 3D-галереи. Прогуляйтесь внутри и отправьте ссылку или QR-код.";
       } else {
         h.innerHTML = "Rasmlaringizdan <em>kichkina muzey</em> yarating";
         d.innerText = "Surat va videolarni tanlang — ular bir zumda 3D galereya devorlariga osiladi. Ichida yurib ko‘ring, keyin yaqiningizga havola yoki yurakcha QR qilib yuboring.";
       }
     }
+
+    function onResize3D() {
+      const wrap = document.getElementById("three-canvas-wrap");
+      if (!is3DReady || !wrap.clientWidth) return;
+      camera3D.aspect = wrap.clientWidth / wrap.clientHeight;
+      camera3D.updateProjectionMatrix();
+      renderer3D.setSize(wrap.clientWidth, wrap.clientHeight);
+    }
+
+    window.addEventListener("resize", onResize3D);
   </script>
 </body>
 </html>
