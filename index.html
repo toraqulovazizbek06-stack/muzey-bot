@@ -12,7 +12,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
     body { background: #fbf8f3; color: #1c1b18; min-height: 100vh; overflow-x: hidden; }
 
-    /* 1. KIRISH OYNASI ("Muzeycha endi saytda") */
+    /* 1. KIRISH OYNASI */
     #intro-screen {
       min-height: 100vh; display: flex; align-items: center; justify-content: center;
       padding: 18px; background: #f2efe9;
@@ -44,15 +44,13 @@
     .stars { color: #f59e0b; font-size: 13px; margin-bottom: 4px; }
     .review-quote { font-size: 13px; font-style: italic; color: #333; }
     .review-author { font-size: 11px; color: #777; margin-top: 4px; }
-
     .btn-rose {
       width: 100%; background: #e11d48; color: #fff; border: none; border-radius: 16px;
       padding: 14px 18px; font-size: 15px; font-weight: 700; cursor: pointer;
-      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.25); transition: 0.2s;
+      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.25);
     }
-    .btn-rose:active { transform: scale(0.98); }
 
-    /* 2. ASOSIY SAYT SAHIFASI ("Rasmlaringizdan kichkina muzey yarating") */
+    /* 2. ASOSIY SAHIFA */
     #landing-screen { display: none; min-height: 100vh; padding-bottom: 40px; }
     .site-header {
       max-width: 1120px; margin: 0 auto; padding: 16px 20px;
@@ -68,14 +66,11 @@
       background: #fff; border: 1px solid #dcd8cf; border-radius: 12px;
       padding: 8px 14px; font-size: 13px; font-weight: 700; color: #18181b; cursor: pointer;
     }
-
     .hero-grid {
       max-width: 1120px; margin: 12px auto 0; padding: 12px 20px;
       display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 28px; align-items: center;
     }
-    @media (max-width: 820px) {
-      .hero-grid { grid-template-columns: 1fr; gap: 20px; }
-    }
+    @media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; gap: 20px; } }
     .pill-tag {
       display: inline-block; background: #ffe4e6; color: #be123c;
       font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
@@ -85,7 +80,6 @@
     .hero-desc { font-size: 15px; line-height: 1.55; color: #57534e; margin-bottom: 20px; }
     .inline-steps { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; font-weight: 600; color: #292524; }
     .inline-steps span { background: #fff; border: 1px solid #eae6dd; padding: 7px 12px; border-radius: 12px; }
-
     .upload-card {
       background: #ffffff; border: 2px dashed #e5c4cc; border-radius: 26px;
       padding: 34px 22px; text-align: center; box-shadow: 0 12px 30px rgba(0,0,0,0.05);
@@ -100,7 +94,6 @@
       display: inline-block; margin-top: 14px; background: #f5f3ef;
       padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #292524;
     }
-
     .reviews-strip {
       max-width: 1120px; margin: 18px auto 0; padding: 0 20px;
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
@@ -117,7 +110,7 @@
     .top-bar {
       position: absolute; top: 12px; left: 12px; right: 12px; z-index: 30;
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px);
       padding: 8px 12px; border-radius: 22px; box-shadow: 0 4px 20px rgba(0,0,0,0.18);
     }
     .top-bar .title-box { text-align: center; flex: 1; overflow: hidden; }
@@ -136,11 +129,11 @@
     }
     .bottom-bar button { pointer-events: auto; box-shadow: 0 4px 15px rgba(0,0,0,0.25); }
 
-    /* Modal oynalar */
+    /* Modal */
     .modal {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
       background: #ffffff; border-radius: 26px 26px 0 0; padding: 20px;
-      max-height: 82vh; overflow-y: auto; box-shadow: 0 -8px 30px rgba(0,0,0,0.28);
+      max-height: 84vh; overflow-y: auto; box-shadow: 0 -8px 30px rgba(0,0,0,0.28);
       transform: translateY(105%); transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .modal.active { transform: translateY(0); }
@@ -156,14 +149,15 @@
     }
     .tab-btn.active { background: #1c1c1e; color: white; }
 
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+    .section-label { font-size: 12px; font-weight: 700; color: #444; margin: 10px 0 8px; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
     .grid-3 { grid-template-columns: repeat(3, 1fr); }
     .card-item {
       background: #f8f9fa; border: 2px solid #ececec; border-radius: 16px;
       padding: 12px 8px; text-align: center; cursor: pointer; transition: 0.2s;
     }
     .card-item.active { border-color: #e11d48; background: #fff1f2; }
-    .card-item .icon { font-size: 28px; display: block; margin-bottom: 5px; }
+    .card-item .icon { font-size: 26px; display: block; margin-bottom: 5px; }
     .card-item .label { font-size: 12px; font-weight: 700; color: #222; display: block; }
     .card-item .desc { font-size: 10px; color: #777; display: block; margin-top: 2px; }
 
@@ -195,26 +189,22 @@
         <div class="emoji-hero">🏛️✨❤️</div>
         <div style="font-size:13px; font-weight:700; color:#7c2d12; margin-top:6px;">3D galereya va 1:1 shaxsiy sahnalar</div>
       </div>
-
       <div class="intro-steps">
         <div class="intro-step"><span class="step-badge">1</span><span>Rasmlarni tanlang</span></div>
         <div class="intro-step"><span class="step-badge">2</span><span>Muzey bir zumda tayyor</span></div>
         <div class="intro-step"><span class="step-badge">3</span><span>Havola yoki QR bilan yuboring</span></div>
       </div>
-
       <div class="intro-hint">Brauzer ochilmadimi? Tugmani yana bir marta bosing</div>
-
       <div class="review-box">
         <div class="stars">★★★★★</div>
         <div class="review-quote">"Sevgilimga atalgan"</div>
         <div class="review-author">— Muhammadrizo</div>
       </div>
-
       <button class="btn-rose" onclick="enterLanding()">Saytda davom etish →</button>
     </div>
   </div>
 
-  <!-- 2. ASOSIY SAYT SAHIFASI -->
+  <!-- 2. ASOSIY SAHIFA -->
   <div id="landing-screen">
     <header class="site-header">
       <div class="brand"><span>🏛️</span><span>Muzeycha</span></div>
@@ -248,7 +238,7 @@
         <input type="file" id="landing-file-input" multiple accept="image/*" style="display:none;" onchange="onLandingFilesSelected(event)">
         <button class="btn-rose-sm" onclick="document.getElementById('landing-file-input').click()">Rasmlarni tanlash</button>
         <div class="upload-sub">yoki shu yerga tashlang · rasm va 10 MB gacha video</div>
-        <div class="counter-pill" id="active-users-pill">● Allaqachon 77 111 kishi Muzeycha’dan foydalanmoqda</div>
+        <div class="counter-pill">● Allaqachon 77 111 kishi Muzeycha’dan foydalanmoqda</div>
       </div>
     </section>
 
@@ -275,9 +265,9 @@
   <div id="museum-screen">
     <div class="top-bar">
       <button class="btn-pill" onclick="backToLanding()">← Sayt</button>
-      <button class="btn-pill" onclick="openModal('edit-modal', 'tab-nom')">✏️ Tahrirlash</button>
+      <button class="btn-pill" onclick="openModal('edit-modal', 'tab-shablon')">✏️ Muzeyni o‘zgartirish</button>
       <div class="title-box">
-        <div class="title" id="display-title">Bizning Muzeyimiz</div>
+        <div class="title" id="display-title">Bizning muzeyimiz</div>
         <div class="subtitle" id="display-names">Azizbek ❤️ Sevgilim</div>
       </div>
       <button class="btn-pill btn-red" onclick="openModal('share-modal')">🚀 Ulashish</button>
@@ -291,101 +281,136 @@
     </div>
   </div>
 
-  <!-- TAHRIRLASH VA MUZEYLARIM MODALI -->
+  <!-- MUZEYNI O'ZGARTIRISH MODALI -->
   <div class="modal" id="edit-modal">
     <div class="modal-header">
-      <h3>Muzeyni sozlash</h3>
+      <h3>Muzeyni o‘zgartirish</h3>
       <button class="close-btn" onclick="closeModal('edit-modal')">✕</button>
     </div>
 
     <div class="tabs">
-      <button class="tab-btn active" data-tab="tab-shablon" onclick="switchTab('tab-shablon')">🏛️ Muzeylarim</button>
-      <button class="tab-btn" data-tab="tab-nom" onclick="switchTab('tab-nom')">✍️ Nom & Ismlar</button>
-      <button class="tab-btn" data-tab="tab-rasmlar" onclick="switchTab('tab-rasmlar')">🖼️ Rasmlar</button>
-      <button class="tab-btn" data-tab="tab-qahramon" onclick="switchTab('tab-qahramon')">🧸 Qahramon</button>
-      <button class="tab-btn" data-tab="tab-uslub" onclick="switchTab('tab-uslub')">🎨 Uslub</button>
+      <button class="tab-btn active" data-tab="tab-shablon" onclick="switchTab('tab-shablon')">Sahna</button>
+      <button class="tab-btn" data-tab="tab-qahramon" onclick="switchTab('tab-qahramon')">Qahramon</button>
+      <button class="tab-btn" data-tab="tab-nom" onclick="switchTab('tab-nom')">Nom</button>
+      <button class="tab-btn" data-tab="tab-rasmlar" onclick="switchTab('tab-rasmlar')">Rasmlar</button>
     </div>
 
+    <!-- SAHNA -->
     <div id="tab-shablon" class="tab-content">
+      <div class="section-label">Oddiy sahna</div>
       <div class="grid">
-        <div class="card-item active" onclick="applySceneTemplate('marry_me', this)">
-          <span class="icon">💍</span>
-          <span class="label">Marry Me</span>
-          <span class="desc">Atirgul barglari, uzuk taqish & musiqa</span>
+        <div class="card-item" onclick="applySceneTemplate('light_gallery', this)">
+          <span class="icon">🏛️</span>
+          <span class="label">Yorug‘</span>
         </div>
+        <div class="card-item" onclick="applySceneTemplate('dark_gallery', this)">
+          <span class="icon">🌑</span>
+          <span class="label">Qorong‘i</span>
+        </div>
+      </div>
+
+      <div class="section-label">Emotsiyaga boy</div>
+      <div class="grid grid-3">
+        <div class="card-item" onclick="applySceneTemplate('marry_me', this)">
+          <span class="icon">💍</span>
+          <span class="label">Marry me</span>
+        </div>
+        <div class="card-item" onclick="applySceneTemplate('wedding_invite', this)">
+          <span class="icon">💌</span>
+          <span class="label">To‘y taklifnomasi</span>
+        </div>
+        <div class="card-item active" onclick="applySceneTemplate('one_on_one', this)">
+          <span class="icon">🪜</span>
+          <span class="label">1:1</span>
+        </div>
+      </div>
+
+      <div class="section-label">Maxsus joylar & mavsum</div>
+      <div class="grid grid-3">
         <div class="card-item" onclick="applySceneTemplate('winter_snow', this)">
           <span class="icon">❄️</span>
-          <span class="label">Qishki qor bo'ron</span>
-          <span class="desc">Qor o'yini & ikki sevishgan</span>
+          <span class="label">Qor bo‘ron</span>
         </div>
         <div class="card-item" onclick="applySceneTemplate('registan', this)">
           <span class="icon">🕌</span>
-          <span class="label">Samarqand Registoni</span>
-          <span class="desc">Qo'l ushlashib sayr & gumbazlar</span>
+          <span class="label">Registon</span>
         </div>
         <div class="card-item" onclick="applySceneTemplate('eiffel', this)">
           <span class="icon">🗼</span>
-          <span class="label">Eyfel minorasi</span>
-          <span class="desc">Parij oqshomi & chiroqlar</span>
-        </div>
-        <div class="card-item" onclick="applySceneTemplate('birthday', this)">
-          <span class="icon">🎂</span>
-          <span class="label">Tug'ilgan kun</span>
-          <span class="desc">Sharlar & bayramona tabrik</span>
-        </div>
-        <div class="card-item" onclick="applySceneTemplate('starry_night', this)">
-          <span class="icon">🌌</span>
-          <span class="label">Yulduzli osmon</span>
-          <span class="desc">Tungi sayr & xotira ramkalari</span>
+          <span class="label">Eyfel</span>
         </div>
       </div>
     </div>
 
+    <!-- QAHRAMON -->
+    <div id="tab-qahramon" class="tab-content" style="display:none;">
+      <div class="grid grid-3">
+        <div class="card-item active" onclick="selectHeroMode('couple', this)">
+          <span class="icon">💑</span>
+          <span class="label">Yigit va Qiz</span>
+        </div>
+        <div class="card-item" onclick="selectHeroMode('penguin', this)">
+          <span class="icon">🐧</span>
+          <span class="label">Pingvin</span>
+        </div>
+        <div class="card-item" onclick="selectHeroMode('both', this)">
+          <span class="icon">✨</span>
+          <span class="label">Juftlik + Pingvin</span>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>Kim tomonidan:</label>
+        <select id="side-role" class="input-field" onchange="buildScene(currentTemplate)">
+          <option value="groom">Kuyov tomoni (smoking)</option>
+          <option value="bride">Kelin tomoni (ko‘ylak)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- NOM VA TAKLIFNOMA -->
     <div id="tab-nom" class="tab-content" style="display:none;">
       <div class="input-group">
-        <label>Muzey sarlavhasi:</label>
-        <input type="text" id="input-title" class="input-field" value="Bizning Muzeyimiz">
+        <label>Muzey nomi:</label>
+        <input type="text" id="input-title" class="input-field" value="Bizning muzeyimiz">
       </div>
       <div class="input-group">
-        <label>Yigitning ismi:</label>
+        <label>Yigit ismi:</label>
         <input type="text" id="input-boy" class="input-field" value="Azizbek">
       </div>
       <div class="input-group">
-        <label>Qizning ismi:</label>
+        <label>Qiz ismi:</label>
         <input type="text" id="input-girl" class="input-field" value="Sevgilim">
+      </div>
+      <div class="input-group">
+        <label>Yozuv (oxirgi xonada, katta rasm ostida):</label>
+        <input type="text" id="input-note" class="input-field" placeholder="MARRY ME" maxlength="30">
+      </div>
+      <div class="input-group">
+        <label>To‘y sanasi:</label>
+        <input type="date" id="input-date" class="input-field">
+      </div>
+      <div class="input-group">
+        <label>To‘yxona manzili:</label>
+        <input type="text" id="input-venue" class="input-field" placeholder="https://yandex.uz/maps/...">
+      </div>
+      <div class="input-group">
+        <label>To‘yona uchun karta raqami (ixtiyoriy):</label>
+        <input type="text" id="input-card" class="input-field" placeholder="8600 1234 5678 9012">
       </div>
     </div>
 
+    <!-- RASMLAR -->
     <div id="tab-rasmlar" class="tab-content" style="display:none;">
       <p style="font-size:12px; color:#666; margin-bottom:10px;">Rasmlar devordagi ramkalarga joylanadi (6 tagacha):</p>
       <input type="file" id="photo-input" multiple accept="image/*" class="input-field" onchange="handlePhotosUpload(event)">
       <div id="photo-status" style="font-size:12px; color:#28a745; font-weight:600; margin-top:6px;"></div>
     </div>
 
-    <div id="tab-qahramon" class="tab-content" style="display:none;">
-      <div class="grid grid-3">
-        <div class="card-item active" onclick="selectHero('couple', this)"><span class="icon">💑</span><span class="label">Juftlik</span></div>
-        <div class="card-item" onclick="selectHero('teddy', this)"><span class="icon">🧸</span><span class="label">Ayiqcha</span></div>
-        <div class="card-item" onclick="selectHero('bunny', this)"><span class="icon">🐰</span><span class="label">Quyoncha</span></div>
-        <div class="card-item" onclick="selectHero('penguin', this)"><span class="icon">🐧</span><span class="label">Pingvin</span></div>
-        <div class="card-item" onclick="selectHero('panda', this)"><span class="icon">🐼</span><span class="label">Panda</span></div>
-        <div class="card-item" onclick="selectHero('robot', this)"><span class="icon">🤖</span><span class="label">Robot</span></div>
-      </div>
-    </div>
-
-    <div id="tab-uslub" class="tab-content" style="display:none;">
-      <div class="grid">
-        <div class="card-item active" onclick="selectStyle('romantic', this)"><span class="icon">🌸</span><span class="label">Romantik pushti</span></div>
-        <div class="card-item" onclick="selectStyle('light', this)"><span class="icon">☀️</span><span class="label">Yorug' klassik</span></div>
-        <div class="card-item" onclick="selectStyle('dark', this)"><span class="icon">🌙</span><span class="label">Tungi oltin</span></div>
-        <div class="card-item" onclick="selectStyle('neon', this)"><span class="icon">🪩</span><span class="label">Neon zamonaviy</span></div>
-      </div>
-    </div>
-
-    <button class="btn-primary" onclick="applyAllSettings()">Tayyor</button>
+    <button class="btn-primary" onclick="applyAllSettings()">O‘zgarish tayyor</button>
   </div>
 
-  <!-- ULASHISH VA PAYME TO'LOV MODALI -->
+  <!-- ULASHISH VA PAYME MODALI -->
   <div class="modal" id="share-modal">
     <div class="modal-header">
       <h3>Muzeyni ulashish</h3>
@@ -394,17 +419,17 @@
 
     <div id="payment-box">
       <p style="font-size:13px; color:#555; margin-bottom:14px;">
-        To'lov tasdiqlangach, yaqiningiz uchun maxsus havola va <b>yurakchali QR-kod</b> tayyor bo'ladi.
+        To‘lov tasdiqlangach, yaqiningiz uchun maxsus havola va <b>yurakchali QR-kod</b> tayyor bo‘ladi.
       </p>
       <div style="background:#f8f9fa; border:1px solid #e0e0e0; padding:14px; border-radius:16px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center;">
-        <span style="font-size:14px; font-weight:600;">Bir martalik to'lov:</span>
-        <strong style="font-size:18px; color:#00b4d8;">17 000 so'm</strong>
+        <span style="font-size:14px; font-weight:600;">Bir martalik to‘lov:</span>
+        <strong style="font-size:18px; color:#00b4d8;">17 000 so‘m</strong>
       </div>
-      <button class="btn-primary" style="background:#00c3a5;" onclick="triggerPayme()">💳 Payme orqali to'lash</button>
+      <button class="btn-primary" style="background:#00c3a5;" onclick="triggerPayme()">💳 Payme orqali to‘lash</button>
     </div>
 
     <div id="qr-result" style="display:none; text-align:center;">
-      <p style="color:#28a745; font-weight:700; font-size:14px;">✅ To'lov qabul qilindi!</p>
+      <p style="color:#28a745; font-weight:700; font-size:14px;">✅ To‘lov qabul qilindi!</p>
       <div class="heart-qr-wrapper">
         <div id="qrcode"></div>
         <div class="heart-badge">❤️</div>
@@ -423,10 +448,11 @@
     if (tg) tg.expand();
 
     let scene, camera, renderer, controls;
-    let roomGroup, particlesMesh, coupleGroup, nameBannerMesh;
+    let roomGroup, particlesMesh, heroGroup, nameBannerMesh;
     let frameMeshes = [];
     let uploadedDataUrls = [];
-    let currentTemplate = 'marry_me';
+    let currentTemplate = 'one_on_one';
+    let heroMode = 'couple';
     let isMusicPlaying = false;
     let threeInitialized = false;
 
@@ -488,10 +514,10 @@
       threeInitialized = true;
       const container = document.getElementById('canvas-container');
       scene = new THREE.Scene();
-      scene.background = new THREE.Color(0xffe5ec);
+      scene.background = new THREE.Color(0xf5efe6);
 
-      camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
-      camera.position.set(0, 2.0, 4.6);
+      camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.set(0, 2.2, 6.2);
 
       renderer = new THREE.WebGLRenderer({ antialias: true });
       renderer.setSize(window.innerWidth, window.innerHeight);
@@ -500,128 +526,250 @@
 
       controls = new THREE.OrbitControls(camera, renderer.domElement);
       controls.enableDamping = true;
-      controls.maxPolarAngle = Math.PI / 2 - 0.05;
-      controls.minDistance = 2;
-      controls.maxDistance = 9;
+      controls.target.set(0, 1.3, -0.5);
+      controls.maxPolarAngle = Math.PI / 2 - 0.03;
+      controls.minDistance = 2.2;
+      controls.maxDistance = 12;
 
-      scene.add(new THREE.AmbientLight(0xffffff, 0.9));
-      const dirLight = new THREE.DirectionalLight(0xffffff, 0.65);
-      dirLight.position.set(4, 8, 5);
+      scene.add(new THREE.AmbientLight(0xffffff, 0.95));
+      const dirLight = new THREE.DirectionalLight(0xfff8eb, 0.75);
+      dirLight.position.set(4, 9, 6);
       scene.add(dirLight);
 
       roomGroup = new THREE.Group();
       scene.add(roomGroup);
 
-      buildScene('marry_me');
+      buildScene(currentTemplate);
       animate();
     }
 
-    function createHumanCharacter({ shirtColor, pantsOrSkirtColor, isGirl, hairColor = 0x2b1d16 }) {
-      const char = new THREE.Group();
-      const skinMat = new THREE.MeshStandardMaterial({ color: 0xffd1b3, roughness: 0.6 });
-      const hairMat = new THREE.MeshStandardMaterial({ color: hairColor, roughness: 0.7 });
-      const topMat = new THREE.MeshStandardMaterial({ color: shirtColor, roughness: 0.5 });
-      const bottomMat = new THREE.MeshStandardMaterial({ color: pantsOrSkirtColor, roughness: 0.5 });
-      const shoeMat = new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.4 });
-      const eyeMat = new THREE.MeshBasicMaterial({ color: 0x111111 });
+    // Yumshoq va hajmli odamcha (Yigit yoki Qiz) yasash
+    function createSoftPerson({ isGirl, isSmoking = false }) {
+      const person = new THREE.Group();
 
-      const legGeo = new THREE.CylinderGeometry(0.065, 0.055, 0.48, 14);
-      const leftLeg = new THREE.Mesh(legGeo, isGirl ? skinMat : bottomMat);
-      leftLeg.position.set(-0.11, 0.24, 0);
-      const rightLeg = new THREE.Mesh(legGeo, isGirl ? skinMat : bottomMat);
-      rightLeg.position.set(0.11, 0.24, 0);
+      const skinMat = new THREE.MeshStandardMaterial({ color: 0xffd5b8, roughness: 0.72, metalness: 0.02 });
+      const hairMat = new THREE.MeshStandardMaterial({
+        color: isGirl ? 0x3b2314 : 0x241914,
+        roughness: 0.78
+      });
+      const suitMat = new THREE.MeshStandardMaterial({
+        color: isSmoking ? 0x18181b : 0x264653,
+        roughness: 0.68
+      });
+      const shirtMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.65 });
+      const dressMat = new THREE.MeshStandardMaterial({ color: 0xf43f5e, roughness: 0.62 });
+      const shoeMat = new THREE.MeshStandardMaterial({ color: 0x1f1d1b, roughness: 0.55 });
+      const eyeMat = new THREE.MeshBasicMaterial({ color: 0x18181b });
+      const blushMat = new THREE.MeshBasicMaterial({ color: 0xfda4af });
 
-      const shoeGeo = new THREE.BoxGeometry(0.13, 0.07, 0.22);
-      const leftShoe = new THREE.Mesh(shoeGeo, shoeMat);
-      leftShoe.position.set(-0.11, 0.035, 0.04);
-      const rightShoe = new THREE.Mesh(shoeGeo, shoeMat);
-      rightShoe.position.set(0.11, 0.035, 0.04);
-      char.add(leftLeg, rightLeg, leftShoe, rightShoe);
+      // Yumshoq oyoq va oyoq kaftlari
+      const legGeo = new THREE.SphereGeometry(0.085, 18, 18);
+      const leftLeg = new THREE.Mesh(legGeo, isGirl ? skinMat : suitMat);
+      leftLeg.scale.set(0.85, 2.7, 0.9);
+      leftLeg.position.set(-0.12, 0.24, 0);
 
+      const rightLeg = new THREE.Mesh(legGeo, isGirl ? skinMat : suitMat);
+      rightLeg.scale.set(0.85, 2.7, 0.9);
+      rightLeg.position.set(0.12, 0.24, 0);
+
+      const footGeo = new THREE.SphereGeometry(0.095, 18, 16);
+      const leftFoot = new THREE.Mesh(footGeo, shoeMat);
+      leftFoot.scale.set(0.85, 0.55, 1.35);
+      leftFoot.position.set(-0.12, 0.045, 0.05);
+
+      const rightFoot = new THREE.Mesh(footGeo, shoeMat);
+      rightFoot.scale.set(0.85, 0.55, 1.35);
+      rightFoot.position.set(0.12, 0.045, 0.05);
+
+      person.add(leftLeg, rightLeg, leftFoot, rightFoot);
+
+      // Yumshoq tana / ko'ylak
       if (isGirl) {
-        const skirt = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.34, 0.45, 20), bottomMat);
-        skirt.position.set(0, 0.66, 0);
-        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.15, 0.36, 16), topMat);
-        torso.position.set(0, 1.02, 0);
-        char.add(skirt, torso);
+        const skirt = new THREE.Mesh(new THREE.SphereGeometry(0.36, 24, 20), dressMat);
+        skirt.scale.set(1.0, 0.92, 0.85);
+        skirt.position.set(0, 0.62, 0);
+
+        const bodice = new THREE.Mesh(new THREE.SphereGeometry(0.19, 20, 20), dressMat);
+        bodice.scale.set(1.05, 1.25, 0.85);
+        bodice.position.set(0, 0.98, 0);
+
+        person.add(skirt, bodice);
       } else {
-        const torso = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.52, 0.22), topMat);
-        torso.position.set(0, 0.74, 0);
-        char.add(torso);
+        const torso = new THREE.Mesh(new THREE.SphereGeometry(0.24, 22, 20), suitMat);
+        torso.scale.set(1.05, 1.45, 0.78);
+        torso.position.set(0, 0.76, 0);
+
+        const chestShirt = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 16), shirtMat);
+        chestShirt.scale.set(0.85, 1.2, 0.55);
+        chestShirt.position.set(0, 0.82, 0.13);
+
+        person.add(torso, chestShirt);
       }
 
-      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.07, 0.12, 14), skinMat);
-      neck.position.set(0, isGirl ? 1.24 : 1.06, 0);
-      char.add(neck);
+      // Bo'yin va yumshoq bosh
+      const neck = new THREE.Mesh(new THREE.SphereGeometry(0.08, 16, 16), skinMat);
+      neck.scale.set(0.9, 1.1, 0.9);
+      neck.position.set(0, isGirl ? 1.18 : 1.08, 0);
+      person.add(neck);
 
-      const headY = isGirl ? 1.46 : 1.28;
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.2, 24, 24), skinMat);
+      const headY = isGirl ? 1.42 : 1.32;
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.22, 28, 28), skinMat);
+      head.scale.set(0.96, 1.04, 0.96);
       head.position.set(0, headY, 0);
-      char.add(head);
+      person.add(head);
 
-      const eyeGeo = new THREE.SphereGeometry(0.024, 10, 10);
+      // Ko'zlar va yonoq qizilligi
+      const eyeGeo = new THREE.SphereGeometry(0.025, 14, 14);
       const leftEye = new THREE.Mesh(eyeGeo, eyeMat);
-      leftEye.position.set(-0.07, headY + 0.02, 0.185);
+      leftEye.position.set(-0.072, headY + 0.02, 0.195);
       const rightEye = new THREE.Mesh(eyeGeo, eyeMat);
-      rightEye.position.set(0.07, headY + 0.02, 0.185);
-      char.add(leftEye, rightEye);
+      rightEye.position.set(0.072, headY + 0.02, 0.195);
 
-      const hairCap = new THREE.Mesh(
-        new THREE.SphereGeometry(0.21, 24, 24, 0, Math.PI * 2, 0, Math.PI * 0.58),
-        hairMat
-      );
-      hairCap.position.set(0, headY + 0.01, -0.01);
-      char.add(hairCap);
+      const blushGeo = new THREE.SphereGeometry(0.032, 12, 12);
+      const leftBlush = new THREE.Mesh(blushGeo, blushMat);
+      leftBlush.scale.set(1.2, 0.7, 0.4);
+      leftBlush.position.set(-0.115, headY - 0.03, 0.175);
+      const rightBlush = new THREE.Mesh(blushGeo, blushMat);
+      rightBlush.scale.set(1.2, 0.7, 0.4);
+      rightBlush.position.set(0.115, headY - 0.03, 0.175);
+      person.add(leftEye, rightEye, leftBlush, rightBlush);
+
+      // Yumshoq soch
+      const hairTop = new THREE.Mesh(new THREE.SphereGeometry(0.232, 26, 24), hairMat);
+      hairTop.scale.set(1.0, 0.85, 1.02);
+      hairTop.position.set(0, headY + 0.06, -0.015);
+      person.add(hairTop);
 
       if (isGirl) {
-        const backHair = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 0.45, 16), hairMat);
-        backHair.position.set(0, headY - 0.18, -0.11);
-        char.add(backHair);
+        const longHair = new THREE.Mesh(new THREE.SphereGeometry(0.2, 22, 22), hairMat);
+        longHair.scale.set(1.05, 1.75, 0.65);
+        longHair.position.set(0, headY - 0.18, -0.12);
+        person.add(longHair);
       }
 
-      const armGeo = new THREE.CylinderGeometry(0.048, 0.042, 0.42, 12);
-      const leftArm = new THREE.Mesh(armGeo, isGirl ? skinMat : topMat);
-      leftArm.position.set(-0.24, isGirl ? 0.98 : 0.8, 0.06);
-      leftArm.rotation.x = -0.35;
+      // Yumshoq qo'llar va panjalar
+      function makeArm(side) {
+        const armGroup = new THREE.Group();
+        const sleeve = new THREE.Mesh(
+          new THREE.SphereGeometry(0.068, 16, 16),
+          isGirl ? dressMat : suitMat
+        );
+        sleeve.scale.set(0.85, 2.5, 0.85);
+        sleeve.position.set(0, -0.15, 0);
 
-      const rightArm = new THREE.Mesh(armGeo, isGirl ? skinMat : topMat);
-      rightArm.position.set(0.24, isGirl ? 0.98 : 0.8, 0.06);
-      rightArm.rotation.x = -0.35;
+        const hand = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 16), skinMat);
+        hand.position.set(0, -0.32, 0);
 
-      char.add(leftArm, rightArm);
-      char.userData = { leftArm, rightArm, head };
-      return char;
+        armGroup.add(sleeve, hand);
+        armGroup.position.set(side * 0.25, isGirl ? 1.02 : 0.94, 0.02);
+        return armGroup;
+      }
+
+      const leftArm = makeArm(-1);
+      const rightArm = makeArm(1);
+      person.add(leftArm, rightArm);
+
+      person.userData = { leftArm, rightArm, head };
+      return person;
     }
 
-    function createCouple(isProposing) {
-      coupleGroup = new THREE.Group();
-      const boy = createHumanCharacter({ shirtColor: 0x1d3557, pantsOrSkirtColor: 0x14213d, isGirl: false, hairColor: 0x231914 });
-      const girl = createHumanCharacter({ shirtColor: 0xff758f, pantsOrSkirtColor: 0xe63946, isGirl: true, hairColor: 0x3d2314 });
+    // Pingvin (1-va 5-rasm uslubiga yaqin yumshoq ko'rinish)
+    function createSoftPenguin() {
+      const p = new THREE.Group();
+      const bodyMat = new THREE.MeshStandardMaterial({ color: 0x1f2937, roughness: 0.75 });
+      const bellyMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.75 });
+      const beakMat = new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.55 });
+      const eyeMat = new THREE.MeshBasicMaterial({ color: 0x111827 });
 
-      if (isProposing) {
-        boy.position.set(-0.55, 0, 0.15);
-        boy.rotation.y = Math.PI / 2.4;
-        boy.userData.rightArm.rotation.x = -1.25;
-        boy.userData.rightArm.position.set(0.22, 0.88, 0.24);
+      const body = new THREE.Mesh(new THREE.SphereGeometry(0.32, 24, 24), bodyMat);
+      body.scale.set(0.95, 1.25, 0.9);
+      body.position.set(0, 0.42, 0);
 
-        girl.position.set(0.55, 0, 0.15);
-        girl.rotation.y = -Math.PI / 2.4;
-        girl.userData.leftArm.rotation.x = -0.9;
-        girl.userData.leftArm.position.set(-0.22, 0.95, 0.2);
+      const belly = new THREE.Mesh(new THREE.SphereGeometry(0.24, 20, 20), bellyMat);
+      belly.scale.set(0.88, 1.1, 0.55);
+      belly.position.set(0, 0.39, 0.14);
 
-        const ring = new THREE.Mesh(
-          new THREE.TorusGeometry(0.065, 0.016, 14, 28),
-          new THREE.MeshStandardMaterial({ color: 0xffd700, metalness: 0.7, roughness: 0.2 })
-        );
-        ring.position.set(0.05, 0.95, 0.26);
-        coupleGroup.add(ring);
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.22, 24, 24), bodyMat);
+      head.position.set(0, 0.86, 0.02);
+
+      const facePatch = new THREE.Mesh(new THREE.SphereGeometry(0.17, 18, 18), bellyMat);
+      facePatch.scale.set(0.95, 0.9, 0.5);
+      facePatch.position.set(0, 0.84, 0.12);
+
+      const beak = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.13, 14), beakMat);
+      beak.rotation.x = Math.PI / 2;
+      beak.position.set(0, 0.83, 0.25);
+
+      const e1 = new THREE.Mesh(new THREE.SphereGeometry(0.022, 12, 12), eyeMat);
+      e1.position.set(-0.07, 0.89, 0.21);
+      const e2 = new THREE.Mesh(new THREE.SphereGeometry(0.022, 12, 12), eyeMat);
+      e2.position.set(0.07, 0.89, 0.21);
+
+      const wingL = new THREE.Mesh(new THREE.SphereGeometry(0.08, 16, 16), bodyMat);
+      wingL.scale.set(0.55, 2.2, 0.9);
+      wingL.rotation.z = 0.28;
+      wingL.position.set(-0.31, 0.45, 0.02);
+
+      const wingR = new THREE.Mesh(new THREE.SphereGeometry(0.08, 16, 16), bodyMat);
+      wingR.scale.set(0.55, 2.2, 0.9);
+      wingR.rotation.z = -0.28;
+      wingR.position.set(0.31, 0.45, 0.02);
+
+      const footL = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.04, 0.18), beakMat);
+      footL.position.set(-0.12, 0.02, 0.06);
+      const footR = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.04, 0.18), beakMat);
+      footR.position.set(0.12, 0.02, 0.06);
+
+      p.add(body, belly, head, facePatch, beak, e1, e2, wingL, wingR, footL, footR);
+      return p;
+    }
+
+    function createHeroes(type) {
+      heroGroup = new THREE.Group();
+      const isSmoking = document.getElementById('side-role').value === 'groom';
+      const isProposing = type === 'marry_me';
+
+      if (heroMode === 'penguin') {
+        const peng = createSoftPenguin();
+        heroGroup.add(peng);
+      } else if (heroMode === 'both') {
+        const boy = createSoftPerson({ isGirl: false, isSmoking });
+        const girl = createSoftPerson({ isGirl: true });
+        const peng = createSoftPenguin();
+        boy.position.set(-0.65, 0, 0);
+        girl.position.set(0.65, 0, 0);
+        peng.position.set(0, 0, 0.35);
+        heroGroup.add(boy, girl, peng);
       } else {
-        boy.position.set(-0.42, 0, 0);
-        girl.position.set(0.42, 0, 0);
+        const boy = createSoftPerson({ isGirl: false, isSmoking });
+        const girl = createSoftPerson({ isGirl: true });
+
+        if (isProposing) {
+          boy.position.set(-0.55, 0, 0.15);
+          boy.rotation.y = Math.PI / 2.4;
+          boy.userData.rightArm.rotation.x = -1.25;
+          boy.userData.rightArm.position.set(0.24, 0.95, 0.22);
+
+          girl.position.set(0.55, 0, 0.15);
+          girl.rotation.y = -Math.PI / 2.4;
+          girl.userData.leftArm.rotation.x = -0.85;
+          girl.userData.leftArm.position.set(-0.24, 0.98, 0.18);
+
+          const ring = new THREE.Mesh(
+            new THREE.TorusGeometry(0.06, 0.015, 14, 28),
+            new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.75, roughness: 0.2 })
+          );
+          ring.position.set(0.04, 0.85, 0.35);
+          heroGroup.add(ring);
+        } else {
+          boy.position.set(-0.42, 0, 0);
+          girl.position.set(0.42, 0, 0);
+        }
+
+        heroGroup.add(boy, girl);
       }
 
-      coupleGroup.add(boy, girl);
-      roomGroup.add(coupleGroup);
+      roomGroup.add(heroGroup);
     }
 
     function createRosePetalGeometry() {
@@ -634,133 +782,181 @@
       return geo;
     }
 
-    function createParticles(colorHex, count, isRosePetals) {
+    function createRosePetals() {
       particlesMesh = new THREE.Group();
-      if (isRosePetals) {
-        const petalGeo = createRosePetalGeometry();
-        const petalColors = [0xe63946, 0xff4d6d, 0xc9184a, 0xff758f];
-        for (let i = 0; i < count; i++) {
-          const mat = new THREE.MeshStandardMaterial({
-            color: petalColors[i % petalColors.length],
-            side: THREE.DoubleSide,
-            roughness: 0.5
-          });
-          const petal = new THREE.Mesh(petalGeo, mat);
-          const onFloor = i < count * 0.65;
-          petal.position.set(
-            (Math.random() - 0.5) * 8.5,
-            onFloor ? 0.015 + Math.random() * 0.015 : 0.6 + Math.random() * 3.2,
-            (Math.random() - 0.5) * 8.5
-          );
-          petal.rotation.set(
-            onFloor ? (Math.random() - 0.5) * 0.2 : Math.random() * Math.PI,
-            Math.random() * Math.PI * 2,
-            onFloor ? (Math.random() - 0.5) * 0.2 : Math.random() * Math.PI
-          );
-          petal.userData = {
-            onFloor,
-            speedY: 0.004 + Math.random() * 0.006,
-            rotSpeed: (Math.random() - 0.5) * 0.03
-          };
-          particlesMesh.add(petal);
-        }
-      } else {
-        const geo = new THREE.BufferGeometry();
-        const positions = new Float32Array(count * 3);
-        for (let i = 0; i < count; i++) {
-          positions[i * 3] = (Math.random() - 0.5) * 9;
-          positions[i * 3 + 1] = Math.random() * 4;
-          positions[i * 3 + 2] = (Math.random() - 0.5) * 9;
-        }
-        geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-        particlesMesh.add(new THREE.Points(geo, new THREE.PointsMaterial({ color: colorHex, size: 0.12 })));
+      const petalGeo = createRosePetalGeometry();
+      const colors = [0xe11d48, 0xf43f5e, 0xfb7185, 0xbe123c];
+
+      for (let i = 0; i < 140; i++) {
+        const mat = new THREE.MeshStandardMaterial({
+          color: colors[i % colors.length],
+          side: THREE.DoubleSide,
+          roughness: 0.55
+        });
+        const petal = new THREE.Mesh(petalGeo, mat);
+        const onFloor = i < 95;
+        petal.position.set(
+          (Math.random() - 0.5) * 9,
+          onFloor ? 0.015 + Math.random() * 0.015 : 0.6 + Math.random() * 3.4,
+          (Math.random() - 0.5) * 9
+        );
+        petal.rotation.set(
+          onFloor ? (Math.random() - 0.5) * 0.2 : Math.random() * Math.PI,
+          Math.random() * Math.PI * 2,
+          onFloor ? (Math.random() - 0.5) * 0.2 : Math.random() * Math.PI
+        );
+        petal.userData = {
+          onFloor,
+          speedY: 0.004 + Math.random() * 0.006,
+          rotSpeed: (Math.random() - 0.5) * 0.03
+        };
+        particlesMesh.add(petal);
       }
       roomGroup.add(particlesMesh);
     }
 
+    // 1:1 va boshqa sahnalarni qurish
     function buildScene(type) {
+      if (!threeInitialized) return;
       while (roomGroup.children.length > 0) roomGroup.remove(roomGroup.children[0]);
+      particlesMesh = null;
       frameMeshes = [];
 
-      const floorColor = type === 'winter_snow' ? 0xffffff : (type === 'registan' ? 0xe9c46a : (type === 'eiffel' ? 0x2b2d42 : 0xf8edeb));
-      const floor = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.MeshStandardMaterial({ color: floorColor }));
+      const isDark = type === 'dark_gallery';
+      scene.background = new THREE.Color(
+        isDark ? 0x0d0d10 :
+        type === 'marry_me' ? 0xfff1f2 :
+        type === 'wedding_invite' ? 0xfffbeb :
+        type === 'winter_snow' ? 0xe0f2fe :
+        type === 'registan' ? 0xe0f7fa :
+        type === 'eiffel' ? 0x1e1b4b :
+        0xf5efe6
+      );
+
+      // Pol
+      const floorColor =
+        type === 'one_on_one' ? 0xd9b382 :
+        isDark ? 0x1a1a1f :
+        type === 'marry_me' ? 0xfce7f3 :
+        type === 'winter_snow' ? 0xffffff :
+        0xefeae2;
+
+      const floor = new THREE.Mesh(
+        new THREE.PlaneGeometry(14, 14),
+        new THREE.MeshStandardMaterial({ color: floorColor, roughness: 0.65 })
+      );
       floor.rotation.x = -Math.PI / 2;
       roomGroup.add(floor);
 
-      const wallColor = type === 'starry_night' || type === 'eiffel' ? 0x1d1e2c : 0xffffff;
-      const backWall = new THREE.Mesh(new THREE.BoxGeometry(10, 4.5, 0.2), new THREE.MeshStandardMaterial({ color: wallColor }));
-      backWall.position.set(0, 2.25, -5);
-      roomGroup.add(backWall);
-
-      const framePositions = [
-        [-3, 2.2, -4.85], [0, 2.3, -4.85], [3, 2.2, -4.85],
-        [-4.85, 2.2, -2], [-4.85, 2.2, 1], [4.85, 2.2, -1]
-      ];
-      framePositions.forEach((pos) => {
-        const frameGroup = new THREE.Group();
-        const border = new THREE.Mesh(new THREE.BoxGeometry(1.7, 1.3, 0.1), new THREE.MeshStandardMaterial({ color: 0xd4af37 }));
-        const photoPlane = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.1), new THREE.MeshBasicMaterial({ color: 0xf4a261 }));
-        photoPlane.position.z = 0.06;
-        frameGroup.add(border, photoPlane);
-        frameGroup.position.set(pos[0], pos[1], pos[2]);
-        if (pos[0] < -4) frameGroup.rotation.y = Math.PI / 2;
-        if (pos[0] > 4) frameGroup.rotation.y = -Math.PI / 2;
-        roomGroup.add(frameGroup);
-        frameMeshes.push(photoPlane);
-      });
-
+      // Marry me qizil gilami
       if (type === 'marry_me') {
-        scene.background = new THREE.Color(0xffe5ec);
-        createParticles(0xe63946, 130, true);
-        createCouple(true);
-      } else if (type === 'winter_snow') {
-        scene.background = new THREE.Color(0xd8f3dc);
-        createParticles(0xffffff, 200, false);
-        createCouple(false);
-      } else if (type === 'registan') {
-        scene.background = new THREE.Color(0x90e0ef);
-        const dome = new THREE.Mesh(new THREE.SphereGeometry(1.4, 24, 16), new THREE.MeshStandardMaterial({ color: 0x0077b6 }));
-        dome.position.set(0, 4.6, -4.5);
-        roomGroup.add(dome);
-        createCouple(false);
-      } else if (type === 'eiffel') {
-        scene.background = new THREE.Color(0x14213d);
-        const tower = new THREE.Mesh(new THREE.ConeGeometry(1.2, 4.5, 4), new THREE.MeshStandardMaterial({ color: 0xfca311, wireframe: true }));
-        tower.position.set(0, 2.25, -3.5);
-        roomGroup.add(tower);
-        createCouple(false);
-      } else if (type === 'birthday') {
-        scene.background = new THREE.Color(0xfff3b0);
-        createParticles(0xff006e, 90, false);
-        createCouple(false);
-      } else if (type === 'starry_night') {
-        scene.background = new THREE.Color(0x0b090a);
-        createParticles(0xfee440, 180, false);
-        createCouple(false);
+        const carpet = new THREE.Mesh(
+          new THREE.PlaneGeometry(1.8, 9),
+          new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.7 })
+        );
+        carpet.rotation.x = -Math.PI / 2;
+        carpet.position.set(0, 0.01, -0.5);
+        roomGroup.add(carpet);
       }
 
+      // 1:1 zal elementlari (markaziy gulzor va ikki zinapoya)
+      if (type === 'one_on_one') {
+        const podium = new THREE.Mesh(
+          new THREE.CylinderGeometry(1.35, 1.45, 0.28, 32),
+          new THREE.MeshStandardMaterial({ color: 0xf3ece2, roughness: 0.7 })
+        );
+        podium.position.set(0, 0.14, -1.2);
+        roomGroup.add(podium);
+
+        const planter = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.95, 0.85, 0.36, 28),
+          new THREE.MeshStandardMaterial({ color: 0xe5dec9, roughness: 0.75 })
+        );
+        planter.position.set(0, 0.42, -1.2);
+        roomGroup.add(planter);
+
+        const flowerColors = [0xf472b6, 0xc084fc, 0xfbbf24, 0x60a5fa];
+        for (let i = 0; i < 16; i++) {
+          const ang = (i / 16) * Math.PI * 2;
+          const b = new THREE.Mesh(
+            new THREE.SphereGeometry(0.16, 14, 14),
+            new THREE.MeshStandardMaterial({ color: flowerColors[i % flowerColors.length] })
+          );
+          b.position.set(Math.cos(ang) * 0.55, 0.65, -1.2 + Math.sin(ang) * 0.55);
+          roomGroup.add(b);
+        }
+
+        const woodMat = new THREE.MeshStandardMaterial({ color: 0x92400e, roughness: 0.65 });
+        [-1, 1].forEach((side) => {
+          const rail = new THREE.Mesh(new THREE.BoxGeometry(0.22, 1.8, 3.6), woodMat);
+          rail.position.set(side * 3.4, 0.9, -1.5);
+          rail.rotation.z = side * 0.32;
+          roomGroup.add(rail);
+        });
+      }
+
+      // Orqa devor va ramkalar
+      const wallColor = isDark ? 0x16161b : 0xffffff;
+      const backWall = new THREE.Mesh(
+        new THREE.BoxGeometry(11, 4.8, 0.2),
+        new THREE.MeshStandardMaterial({ color: wallColor, roughness: 0.85 })
+      );
+      backWall.position.set(0, 2.4, -5.2);
+      roomGroup.add(backWall);
+
+      const frameCoords = [
+        [-3.2, 2.2, -5.05], [0, 2.4, -5.05], [3.2, 2.2, -5.05],
+        [-5.2, 2.2, -2.2], [-5.2, 2.2, 1.0], [5.2, 2.2, -1.0]
+      ];
+      frameCoords.forEach((pos) => {
+        const fg = new THREE.Group();
+        const border = new THREE.Mesh(
+          new THREE.BoxGeometry(1.75, 1.32, 0.1),
+          new THREE.MeshStandardMaterial({ color: 0xd4af37, roughness: 0.45 })
+        );
+        const canvasPlane = new THREE.Mesh(
+          new THREE.PlaneGeometry(1.52, 1.12),
+          new THREE.MeshBasicMaterial({ color: isDark ? 0x2a2a35 : 0xf4a261 })
+        );
+        canvasPlane.position.z = 0.06;
+        fg.add(border, canvasPlane);
+        fg.position.set(pos[0], pos[1], pos[2]);
+        if (pos[0] < -4.5) fg.rotation.y = Math.PI / 2;
+        if (pos[0] > 4.5) fg.rotation.y = -Math.PI / 2;
+        roomGroup.add(fg);
+        frameMeshes.push(canvasPlane);
+      });
+
+      if (type === 'marry_me') createRosePetals();
+      createHeroes(type);
       updateNameBanner();
       if (uploadedDataUrls.length) applyUploadedPhotosToFrames();
     }
 
     function updateNameBanner() {
+      if (!roomGroup) return;
       if (nameBannerMesh) roomGroup.remove(nameBannerMesh);
+
       const boy = document.getElementById('input-boy').value || "Azizbek";
       const girl = document.getElementById('input-girl').value || "Sevgilim";
+      const note = document.getElementById('input-note').value.trim();
+      const dateVal = document.getElementById('input-date').value;
+
+      const textLine = note ? `${boy} ❤️ ${girl} • ${note}` : (dateVal ? `${boy} ❤️ ${girl} (${dateVal})` : `${boy} ❤️ ${girl}`);
 
       const canvas = document.createElement('canvas');
-      canvas.width = 512; canvas.height = 128;
+      canvas.width = 768; canvas.height = 140;
       const ctx = canvas.getContext('2d');
-      ctx.fillStyle = 'rgba(255,255,255,0.9)';
-      ctx.fillRect(0, 0, 512, 128);
+      ctx.fillStyle = 'rgba(255,255,255,0.92)';
+      ctx.fillRect(0, 0, 768, 140);
       ctx.fillStyle = '#e11d48';
-      ctx.font = 'bold 38px sans-serif';
+      ctx.font = 'bold 34px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(`${boy} ❤️ ${girl}`, 256, 76);
+      ctx.fillText(textLine, 384, 82);
 
       const tex = new THREE.CanvasTexture(canvas);
-      nameBannerMesh = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 0.8), new THREE.MeshBasicMaterial({ map: tex }));
-      nameBannerMesh.position.set(0, 3.8, -4.85);
+      nameBannerMesh = new THREE.Mesh(new THREE.PlaneGeometry(3.8, 0.72), new THREE.MeshBasicMaterial({ map: tex }));
+      nameBannerMesh.position.set(0, 3.85, -5.05);
       roomGroup.add(nameBannerMesh);
     }
 
@@ -799,7 +995,7 @@
     function animate() {
       requestAnimationFrame(animate);
       if (!threeInitialized) return;
-      if (coupleGroup) coupleGroup.rotation.y = Math.sin(Date.now() * 0.001) * 0.22;
+      if (heroGroup) heroGroup.rotation.y = Math.sin(Date.now() * 0.001) * 0.2;
       if (particlesMesh && currentTemplate === 'marry_me') {
         particlesMesh.children.forEach((petal) => {
           if (!petal.userData || petal.userData.onFloor) return;
@@ -808,10 +1004,6 @@
           petal.rotation.x += petal.userData.rotSpeed * 0.7;
           if (petal.position.y < 0.05) petal.position.y = 3.8;
         });
-      }
-      if (particlesMesh && currentTemplate === 'winter_snow') {
-        particlesMesh.position.y -= 0.01;
-        if (particlesMesh.position.y < -2) particlesMesh.position.y = 2;
       }
       controls.update();
       renderer.render(scene, camera);
@@ -836,30 +1028,25 @@
     function applySceneTemplate(type, el) {
       currentTemplate = type;
       document.querySelectorAll('#tab-shablon .card-item').forEach(c => c.classList.remove('active'));
-      el.classList.add('active');
+      if (el) el.classList.add('active');
       buildScene(type);
       if (type === 'marry_me' && !isMusicPlaying) toggleMusic();
     }
 
-    function selectHero(hero, el) {
+    function selectHeroMode(mode, el) {
+      heroMode = mode;
       document.querySelectorAll('#tab-qahramon .card-item').forEach(c => c.classList.remove('active'));
-      el.classList.add('active');
-    }
-
-    function selectStyle(style, el) {
-      document.querySelectorAll('#tab-uslub .card-item').forEach(c => c.classList.remove('active'));
-      el.classList.add('active');
-      const colors = { romantic: 0xffe5ec, light: 0xf4f4f7, dark: 0x1a1a2e, neon: 0x240046 };
-      scene.background = new THREE.Color(colors[style] || 0xffe5ec);
+      if (el) el.classList.add('active');
+      buildScene(currentTemplate);
     }
 
     function applyAllSettings() {
-      const title = document.getElementById('input-title').value;
-      const boy = document.getElementById('input-boy').value;
-      const girl = document.getElementById('input-girl').value;
+      const title = document.getElementById('input-title').value || "Bizning muzeyimiz";
+      const boy = document.getElementById('input-boy').value || "Azizbek";
+      const girl = document.getElementById('input-girl').value || "Sevgilim";
       document.getElementById('display-title').innerText = title;
       document.getElementById('display-names').innerText = `${boy} ❤️ ${girl}`;
-      updateNameBanner();
+      buildScene(currentTemplate);
       closeModal('edit-modal');
     }
 
